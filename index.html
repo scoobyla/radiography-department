@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radiography Department CBT — BCH 201 | © PANSHAK</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --ink: #111315;
+      --muted: #4b5563;
+      --border: #ccfbf1;
+      --soft: #f3f4f6;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf5;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(165deg, #ccfbf1 0%, #f0fdfa 45%, #ffffff 100%);
+    }
+
+    /* Subtle top accent bar matching reference card */
+    .card-top-accent {
+      background: linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #0f766e 100%);
+    }
+
+    /* Smooth transitions for interactive cards */
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+
+    /* 3D Flip Card Styling for Flashcards */
+    .flashcard-perspective {
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center px-3.5 py-4 sm:py-6 selection:bg-teal-700 selection:text-white">
+
+  <!-- Main Centered Mobile-First App Shell -->
+  <div class="w-full max-w-[480px] flex-1 flex flex-col">
+
+    <!-- Top Navigation Bar (Mode Tabs + Sound, Home, Directory) -->
+    <header class="flex flex-col gap-2.5 mb-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Route Pill Indicator showing radiography-department structure -->
+        <span id="routeBadge" class="inline-flex items-center px-3 py-1.5 rounded-full bg-white/90 border border-teal-200 text-[11px] font-semibold text-teal-900 shadow-2xs truncate max-w-[205px]">
+          /radiography-department
+        </span>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <!-- Sound Toggle Button -->
+          <button id="soundBtn" type="button" onclick="toggleSound()" aria-label="Toggle Sound" title="Toggle Sound Effects"
+            class="w-10 h-10 rounded-full bg-[#111315] text-white flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition">
+            <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            <svg id="soundIconOff" class="w-4 h-4 hidden text-gray-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+            </svg>
+          </button>
+
+          <!-- Home / Reset Button -->
+          <button type="button" onclick="restartQuiz()" aria-label="Restart Challenge" title="Restart CBT"
+            class="w-10 h-10 rounded-full bg-[#111315] text-white flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+          </button>
+
+          <!-- Directory Button -->
+          <button type="button" onclick="toggleDirectory()"
+            class="h-10 pl-2 pr-4 rounded-full bg-[#111315] text-white text-sm font-bold inline-flex items-center gap-2 shadow-sm hover:opacity-90 active:scale-95 transition">
+            <span class="w-7 h-7 rounded-full bg-white text-[#111315] flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+            </span>
+            <span>Directory</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Mode Switcher Bar: CBT Test | Flashcards | Summary -->
+      <nav aria-label="Study Modes" class="grid grid-cols-3 gap-1.5 bg-white/90 p-1.5 rounded-full border border-teal-200/80 shadow-2xs">
+        <button id="tabQuiz" type="button" onclick="switchSection('quiz')"
+          class="py-2 px-3 rounded-full text-xs font-bold tracking-wide transition">
+          📝 CBT Test
+        </button>
+        <button id="tabFlashcards" type="button" onclick="switchSection('flashcards')"
+          class="py-2 px-3 rounded-full text-xs font-bold tracking-wide transition">
+          🗂️ Flashcards
+        </button>
+        <button id="tabSummary" type="button" onclick="switchSection('summary')"
+          class="py-2 px-3 rounded-full text-xs font-bold tracking-wide transition">
+          📖 Summary
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Interactive Card Container -->
+    <main id="view" class="bg-white border border-teal-100 rounded-[26px] shadow-[0_14px_34px_rgba(15,118,110,0.08)] overflow-hidden relative">
+      <!-- Dynamic view rendered via JavaScript -->
+    </main>
+
+    <!-- Persistent Bottom Copyright Footer -->
+    <footer class="mt-7 text-center text-teal-950/70 text-xs px-2">
+      <p class="font-medium">Developed specifically for practice in Radiography Department.</p>
+      <div class="inline-flex items-center justify-center mt-2.5 bg-[#111315] text-white text-[11px] font-bold tracking-[0.16em] px-4 py-1.5 rounded-full shadow-xs">
+        © PANSHAK
+      </div>
+    </footer>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Message Box (Replaces alert()) -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastText" class="bg-[#111315] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COURSE & QUESTION BANK DATA (BCH 201 — FUHSA)
+    // =========================================================================
+    const BCH_201_CA_QUESTIONS = [
+      // SECTION A: CARBOHYDRATES
+      { section: "SECTION A: CARBOHYDRATES", q: "1. What are carbohydrates chemically defined as?", options: ["Polyhydroxy aldehydes or ketones, or substances that yield them on hydrolysis", "Fatty acids and glycerol", "Amino acids and proteins", "Nitrogen-containing compounds"], answer: 0 },
+      { section: "SECTION A: CARBOHYDRATES", q: "2. Which functional group is present in aldoses?", options: ["Carboxyl group", "Aldehyde group", "Amino group", "Phosphate group"], answer: 1 },
+      { section: "SECTION A: CARBOHYDRATES", q: "3. The bond linking two monosaccharides is called:", options: ["Peptide bond", "Hydrogen bond", "Glycosidic bond", "Ester bond"], answer: 2 },
+      { section: "SECTION A: CARBOHYDRATES", q: "4. Which of the following is a reducing sugar?", options: ["Sucrose", "Glucose", "Starch", "Cellulose"], answer: 1 },
+      { section: "SECTION A: CARBOHYDRATES", q: "5. The two anomeric forms of glucose are:", options: ["D and L", "Alpha and beta", "Cis and trans", "E and Z"], answer: 1 },
+      { section: "SECTION A: CARBOHYDRATES", q: "6. The anomeric carbon of glucose is carbon number:", options: ["1", "2", "3", "6"], answer: 0 },
+      { section: "SECTION A: CARBOHYDRATES", q: "7. Lactose is composed of:", options: ["Glucose and fructose", "Glucose and galactose", "Two glucose molecules", "Two fructose molecules"], answer: 1 },
+      { section: "SECTION A: CARBOHYDRATES", q: "8. The storage carbohydrate in animals is:", options: ["Starch", "Cellulose", "Glycogen", "Chitin"], answer: 2 },
+      { section: "SECTION A: CARBOHYDRATES", q: "9. Cellulose is made up of glucose units linked by:", options: ["α-1,4 glycosidic bonds", "β-1,4 glycosidic bonds", "α-1,6 glycosidic bonds", "β-1,6 glycosidic bonds"], answer: 1 },
+      { section: "SECTION A: CARBOHYDRATES", q: "10. Which polysaccharide is highly branched?", options: ["Cellulose", "Amylose", "Glycogen", "Chitin"], answer: 2 },
+
+      // SECTION B: AMINO ACIDS AND PROTEINS
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "11. Which of the following is an essential amino acid in humans?", options: ["Alanine", "Aspartate", "Lysine", "Glutamate"], answer: 2 },
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "12. The peptide bond between two amino acids is formed by:", options: ["Hydrogen bonding", "Condensation/dehydration reaction with loss of water", "Ionic bonding", "Hydrophobic interaction"], answer: 1 },
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "13. Which amino acid contains a sulphur atom in its side chain and forms disulphide bonds?", options: ["Cysteine", "Serine", "Tyrosine", "Proline"], answer: 0 },
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "14. The isoelectric point (pI) of an amino acid is the pH at which:", options: ["It is fully protonated", "It carries a net positive charge", "It carries a net negative charge", "It carries no net charge / exists as a zwitterion"], answer: 3 },
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "15. Which amino acid is an imino acid and disrupts the alpha-helix due to its rigid ring structure?", options: ["Glycine", "Alanine", "Proline", "Valine"], answer: 2 },
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "16. Which level of protein structure refers to the sequence of amino acids linked by peptide bonds?", options: ["Primary structure", "Secondary structure", "Tertiary structure", "Quaternary structure"], answer: 0 },
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "17. Which of the following is a non-polar, hydrophobic amino acid?", options: ["Lysine", "Glutamate", "Leucine", "Arginine"], answer: 2 },
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "18. Denaturation of a protein results in loss of:", options: ["Primary structure", "Secondary, tertiary and quaternary structure", "Peptide bonds", "Amino acid sequence"], answer: 1 },
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "19. Which amino acid has a side chain with a pKa of about 10.5 and is positively charged at physiological pH?", options: ["Histidine", "Lysine", "Aspartate", "Serine"], answer: 1 },
+      { section: "SECTION B: AMINO ACIDS & PROTEINS", q: "20. The alpha-helix and beta-pleated sheet are examples of:", options: ["Primary structure", "Secondary structure", "Tertiary structure", "Quaternary structure"], answer: 1 },
+
+      // SECTION C: NUCLEIC ACIDS (DNA AND RNA)
+      { section: "SECTION C: NUCLEIC ACIDS", q: "21. Which nitrogenous base is present in DNA but not normally in RNA?", options: ["Uracil", "Thymine", "Cytosine", "Guanine"], answer: 1 },
+      { section: "SECTION C: NUCLEIC ACIDS", q: "22. The purine bases are:", options: ["Cytosine and thymine", "Adenine and guanine", "Uracil and cytosine", "Thymine and uracil"], answer: 1 },
+      { section: "SECTION C: NUCLEIC ACIDS", q: "23. The usual structure of DNA is:", options: ["Single helix", "Double helix", "Triple helix", "Straight chain"], answer: 1 },
+      { section: "SECTION C: NUCLEIC ACIDS", q: "24. Which enzyme unwinds the DNA double helix during replication?", options: ["DNA ligase", "DNA polymerase", "Helicase", "RNA polymerase"], answer: 2 },
+      { section: "SECTION C: NUCLEIC ACIDS", q: "25. Which sugar is found in DNA?", options: ["Ribose", "Glucose", "Deoxyribose", "Fructose"], answer: 2 },
+      { section: "SECTION C: NUCLEIC ACIDS", q: "26. Which type of bond links together nucleotides in a nucleic acid strand?", options: ["Peptide bond", "Glycosidic bond", "Phosphodiester bond", "Hydrogen bond"], answer: 2 },
+      { section: "SECTION C: NUCLEIC ACIDS", q: "27. The pyrimidine bases in DNA are:", options: ["Adenine and guanine", "Adenine and cytosine", "Cytosine and thymine"], answer: 2 },
+      { section: "SECTION C: NUCLEIC ACIDS", q: "28. Which of the following is the basic unit of nucleic acids?", options: ["Amino acid", "Nucleotide", "Fatty acid", "Monosaccharide"], answer: 1 },
+      { section: "SECTION C: NUCLEIC ACIDS", q: "29. A nucleotide is composed of:", options: ["A nitrogenous base, a pentose sugar and phosphate group", "A fatty acid, glycerol and phosphate", "An amino acid and a sugar", "A nitrogenous base and an amino acid"], answer: 0 },
+      { section: "SECTION C: NUCLEIC ACIDS", q: "30. The major function of DNA is to:", options: ["Store hereditary information", "Digest proteins", "Transport oxygen", "Store bile"], answer: 0 }
+    ];
+
+    const BCH_201_TEST_1_QUESTIONS = [
+      // SECTION A: CARBOHYDRATES
+      { section: "SECTION A: CARBOHYDRATES", q: "1. Carbohydrates are chemically best described as:", options: ["Polyhydroxy aldehydes or ketones", "Chains of amino acids", "Long-chain fatty acids", "Chains of nucleotides"], answer: 0 },
+      { section: "SECTION A: CARBOHYDRATES", q: "2. Which of these is a monosaccharide?", options: ["Sucrose", "Lactose", "Glucose", "Starch"], answer: 2 },
+      { section: "SECTION A: CARBOHYDRATES", q: "3. Glucose is classified as a:", options: ["Triose", "Pentose", "Heptose", "Hexose"], answer: 3 },
+      { section: "SECTION A: CARBOHYDRATES", q: "4. Ribose is classified as a:", options: ["Pentose", "Triose", "Hexose", "Tetrose"], answer: 0 },
+      { section: "SECTION A: CARBOHYDRATES", q: "5. A sugar containing an aldehyde group is called:", options: ["Ketose", "Aldose", "Alditol", "Lactone"], answer: 1 },
+      { section: "SECTION A: CARBOHYDRATES", q: "6. Fructose is a:", options: ["Aldohexose", "Aldopentose", "Ketohexose", "Ketopentose"], answer: 2 },
+      { section: "SECTION A: CARBOHYDRATES", q: "7. Table sugar (sucrose) is made up of:", options: ["Glucose + glucose", "Glucose + galactose", "Galactose + fructose", "Glucose + fructose"], answer: 3 },
+      { section: "SECTION A: CARBOHYDRATES", q: "8. Milk sugar is:", options: ["Maltose", "Lactose", "Sucrose", "Fructose"], answer: 1 },
+      { section: "SECTION A: CARBOHYDRATES", q: "9. Maltose is made up of:", options: ["Glucose + glucose", "Glucose + fructose", "Glucose + galactose", "Fructose + fructose"], answer: 0 },
+      { section: "SECTION A: CARBOHYDRATES", q: "10. Which of the following is a non-reducing sugar?", options: ["Glucose", "Maltose", "Sucrose", "Lactose"], answer: 2 },
+
+      // SECTION B: AMINO ACIDS
+      { section: "SECTION B: AMINO ACIDS", q: "11. Which of the following functional groups is present in all standard amino acids?", options: ["Hydroxyl and phosphate groups", "Amino and carboxyl groups", "Aldehyde and ketone groups", "Sulphate and amino groups"], answer: 1 },
+      { section: "SECTION B: AMINO ACIDS", q: "12. The general structure of an alpha-amino acid contains a central carbon atom attached to all EXCEPT:", options: ["Amino group", "Carboxyl group", "Hydrogen atom", "Phosphate group"], answer: 3 },
+      { section: "SECTION B: AMINO ACIDS", q: "13. Which of the following is an essential amino acid in humans?", options: ["Alanine", "Glycine", "Leucine", "Serine"], answer: 2 },
+      { section: "SECTION B: AMINO ACIDS", q: "14. Which amino acid is optically inactive?", options: ["Alanine", "Valine", "Leucine", "Glycine"], answer: 3 },
+      { section: "SECTION B: AMINO ACIDS", q: "15. Amino acids exist predominantly as zwitterions at physiological pH. This means they possess:", options: ["Only positive charges", "Only negative charges", "Both positive and negative charges", "No ionisable groups"], answer: 2 },
+
+      // SECTION C: LIPIDS
+      { section: "SECTION C: LIPIDS", q: "16. Which of the following best describes lipids?", options: ["Organic compounds soluble in water", "Organic compounds generally insoluble in water but soluble in non-polar solvents", "Inorganic compounds soluble in alcohol only", "Polymers composed exclusively of amino acids"], answer: 1 },
+      { section: "SECTION C: LIPIDS", q: "17. What is the general structure of a fatty acid?", options: ["R–NH₂", "R–OH", "R–COOH", "R–CHO"], answer: 2 },
+      { section: "SECTION C: LIPIDS", q: "18. Which of the following is a saturated fatty acid?", options: ["Oleic acid", "Linoleic acid", "Palmitic acid", "Arachidonic acid"], answer: 2 },
+      { section: "SECTION C: LIPIDS", q: "19. Which of the following is an essential fatty acid?", options: ["Palmitic acid", "Stearic acid", "Linoleic acid", "Butyric acid"], answer: 2 },
+      { section: "SECTION C: LIPIDS", q: "20. Triacylglycerol is formed by the esterification of:", options: ["One glycerol and one fatty acid", "Three glycerol molecules and one fatty acid", "One glycerol and three fatty acids", "Three glycerol molecules and three fatty acids"], answer: 2 },
+      { section: "SECTION C: LIPIDS", q: "21. Which of the following is the major storage form of lipid energy in humans?", options: ["Cholesterol", "Triacylglycerol", "Phosphatidylserine", "Sphingomyelin"], answer: 1 },
+      { section: "SECTION C: LIPIDS", q: "22. Saponification is best described as:", options: ["Oxidation of cholesterol", "Hydrogenation of fatty acids", "Alkaline hydrolysis of triacylglycerols", "Oxidation of phospholipids"], answer: 2 },
+      { section: "SECTION C: LIPIDS", q: "23. The products of complete saponification of a triacylglycerol with NaOH are:", options: ["Cholesterol and glycerol", "Glycerol and sodium salts of fatty acids", "Amino acids and glycerol", "Glucose and fatty acids"], answer: 1 },
+      { section: "SECTION C: LIPIDS", q: "24. The iodine value of a fat primarily indicates its:", options: ["Protein content", "Degree of unsaturation", "Water content", "Cholesterol concentration"], answer: 1 },
+      { section: "SECTION C: LIPIDS", q: "25. Which of the following is a major phospholipid of biological membranes?", options: ["Phosphatidylcholine", "Triacylglycerol", "Cholesteryl ester", "Wax"], answer: 0 },
+
+      // SECTION D: NUCLEIC ACIDS
+      { section: "SECTION D: NUCLEIC ACIDS", q: "26. Which of the following correctly describes a nucleotide?", options: ["Nitrogenous base + phosphate", "Pentose sugar + phosphate", "Nitrogenous base + pentose sugar + phosphate", "Nitrogenous base + amino acid"], answer: 2 },
+      { section: "SECTION D: NUCLEIC ACIDS", q: "27. Which of the following is a purine nitrogenous base?", options: ["Cytosine", "Thymine", "Uracil", "Guanine"], answer: 3 },
+      { section: "SECTION D: NUCLEIC ACIDS", q: "28. The sugar present in DNA is:", options: ["Ribose", "Deoxyribose", "Glucose", "Fructose"], answer: 1 },
+      { section: "SECTION D: NUCLEIC ACIDS", q: "29. Which type of bond links a nitrogenous base to a pentose sugar?", options: ["Hydrogen bond", "Peptide bond", "β-N-glycosidic bond", "Phosphodiester bond"], answer: 2 },
+      { section: "SECTION D: NUCLEIC ACIDS", q: "30. The nucleotides in a polynucleotide chain are connected by:", options: ["Hydrogen bonds", "Peptide bonds", "Ionic bonds", "3′–5′ phosphodiester bonds"], answer: 3 }
+    ];
+
+    // Combined 60-Question Bank with sequential numbering
+    const BCH_201_ALL_QUESTIONS = [
+      ...BCH_201_CA_QUESTIONS.map((item, idx) => ({
+        ...item,
+        section: `CA • ${item.section}`,
+        q: `${idx + 1}. ${item.q.replace(/^\d+\.\s*/, "")}`
+      })),
+      ...BCH_201_TEST_1_QUESTIONS.map((item, idx) => ({
+        ...item,
+        section: `TEST 1 • ${item.section}`,
+        q: `${idx + 31}. ${item.q.replace(/^\d+\.\s*/, "")}`
+      }))
+    ];
+
+    const COURSES = {
+      "bch-201-ca": {
+        code: "BCH 201 CA PRACTICE",
+        title: "Continuous Assessment (Carbohydrates, Proteins & Nucleic Acids)",
+        institution: "FUHSA • Department of Medical Biochemistry",
+        questions: BCH_201_CA_QUESTIONS
+      },
+      "bch-201-test-1": {
+        code: "BCH 201 TEST 1 PRACTICE",
+        title: "BCH 201 Test 1 (Carbohydrates, Amino Acids, Lipids & Nucleic Acids)",
+        institution: "FUHSA • Level 200 General Biochemistry",
+        questions: BCH_201_TEST_1_QUESTIONS
+      },
+      "bch-201-complete": {
+        code: "BCH 201 FULL BANK",
+        title: "Complete BCH 201 Practice (CA + Test 1 Combined)",
+        institution: "Radiography Department Practice Compilation",
+        questions: BCH_201_ALL_QUESTIONS
+      }
+    };
+
+    // =========================================================================
+    // 1B. EDITABLE FLASHCARDS & COURSE SUMMARIES (PRE-FILLED FROM QUESTIONS)
+    //     -> Add your own custom flashcards or summary notes right inside these arrays!
+    // =========================================================================
+    const CUSTOM_FLASHCARDS = [
+      // Auto-populated from your BCH 201 questions below, plus you can add your own items here:
+      // { topic: "CUSTOM TOPIC", front: "Your front prompt", back: "Your back answer" },
+    ];
+
+    const COURSE_SUMMARIES = [
+      {
+        section: "1. CARBOHYDRATES (BCH 201)",
+        points: [
+          "Carbohydrates are chemically defined as polyhydroxy aldehydes (aldoses) or ketones (ketoses), or substances that yield them on hydrolysis.",
+          "Monosaccharide classifications: Ribose is a pentose (5C); Glucose (aldohexose) and Fructose (ketohexose) are hexoses (6C).",
+          "Glucose anomers (α and β) differ at anomeric carbon C-1. Reducing sugars include glucose, maltose, and lactose; sucrose is a non-reducing sugar.",
+          "Disaccharides are joined by glycosidic bonds: Sucrose = Glucose + Fructose; Lactose (milk sugar) = Glucose + Galactose; Maltose = Glucose + Glucose.",
+          "Polysaccharides: Glycogen is the highly branched storage carbohydrate in animals; Cellulose consists of glucose units linked by β-1,4 glycosidic bonds."
+        ]
+      },
+      {
+        section: "2. AMINO ACIDS & PROTEINS (BCH 201)",
+        points: [
+          "Standard α-amino acids possess both an amino group and a carboxyl group attached to the central α-carbon (Glycine is optically inactive).",
+          "At physiological pH, amino acids exist predominantly as dipolar zwitterions; at the isoelectric point (pI), they carry zero net charge.",
+          "Essential amino acids include Lysine (positively charged at physiological pH, side-chain pKa ~10.5) and Leucine (non-polar, hydrophobic).",
+          "Cysteine contains a thiol/sulphur group that forms disulphide bonds; Proline is a rigid cyclic imino acid that disrupts α-helices.",
+          "Protein organization: Primary (amino acid sequence joined by condensation peptide bonds), Secondary (α-helix & β-pleated sheet), Tertiary, and Quaternary. Denaturation disrupts 2°, 3°, and 4° structures while sparing peptide bonds."
+        ]
+      },
+      {
+        section: "3. LIPIDS (BCH 201 TEST 1)",
+        points: [
+          "Lipids are organic compounds generally insoluble in water but soluble in non-polar solvents.",
+          "Fatty acids have the general formula R–COOH: Palmitic acid is saturated; Linoleic acid is an essential polyunsaturated fatty acid. Iodine value measures degree of unsaturation.",
+          "Triacylglycerols (one glycerol esterified to three fatty acids) serve as the major lipid energy storage form in humans.",
+          "Saponification is the alkaline hydrolysis of triacylglycerols (e.g., with NaOH) yielding glycerol and sodium salts of fatty acids (soaps).",
+          "Phosphatidylcholine is a major phospholipid component of biological membranes."
+        ]
+      },
+      {
+        section: "4. NUCLEIC ACIDS: DNA & RNA (BCH 201)",
+        points: [
+          "The basic monomeric unit of nucleic acids is a nucleotide: nitrogenous base + pentose sugar + phosphate group.",
+          "Purine bases are Adenine and Guanine; DNA pyrimidines are Cytosine and Thymine (Thymine is present in DNA but not normally in RNA).",
+          "DNA contains Deoxyribose sugar and normally forms a double helix unwound during replication by Helicase.",
+          "A nitrogenous base attaches to a pentose sugar via a β-N-glycosidic bond, while adjacent nucleotides link via 3′–5′ phosphodiester bonds.",
+          "Primary biological role of DNA: storage and transmission of hereditary genetic information."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LIGHTWEIGHT WEB AUDIO CLICK FEEDBACK
+    // =========================================================================
+    let currentSlug = "bch-201-ca";
+    let activeQuestions = [...COURSES[currentSlug].questions];
+    let userAnswers = Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let mode = "quiz"; // "quiz" | "results" | "review" | "directory" | "flashcards" | "summary"
+    let showJump = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // Flashcard deck state
+    let flashcardIndex = 0;
+    let isCardFlipped = false;
+    let selectedSummaryFilter = "ALL";
+
+    function playClickTone(freq = 520, duration = 0.04) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio errors on restricted browsers
+      }
+    }
+
+    function showToast(message) {
+      const box = document.getElementById("toastBox");
+      const text = document.getElementById("toastText");
+      if (!box || !text) return;
+      text.textContent = message;
+      box.classList.remove("opacity-0");
+      box.classList.add("opacity-100");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.remove("opacity-100");
+        box.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const iconOn = document.getElementById("soundIconOn");
+      const iconOff = document.getElementById("soundIconOff");
+      if (iconOn && iconOff) {
+        iconOn.classList.toggle("hidden", !soundEnabled);
+        iconOff.classList.toggle("hidden", soundEnabled);
+      }
+      if (soundEnabled) playClickTone(620, 0.05);
+      showToast(soundEnabled ? "Sound effects enabled" : "Sound effects muted");
+    }
+
+    function updateRouteBadge() {
+      const badge = document.getElementById("routeBadge");
+      if (badge) {
+        badge.textContent = `/radiography-department/${currentSlug}`;
+      }
+    }
+
+    function loadCourseFromHash() {
+      const rawHash = window.location.hash || "";
+      const slug = rawHash.replace(/^#\/?radiography-department\/?/, "").trim();
+      if (slug && COURSES[slug]) {
+        currentSlug = slug;
+      } else {
+        try {
+          window.history.replaceState(null, "", `#/radiography-department/${currentSlug}`);
+        } catch (e) {
+          // Ignore history errors in sandboxed iframes
+        }
+      }
+      updateRouteBadge();
+      restartQuiz(true);
+    }
+
+    function selectCourse(slug) {
+      if (!COURSES[slug]) return;
+      playClickTone(580, 0.05);
+      currentSlug = slug;
+      try {
+        window.history.replaceState(null, "", `#/radiography-department/${slug}`);
+      } catch (e) {
+        // Ignore history errors in sandboxed iframes
+      }
+      updateRouteBadge();
+      restartQuiz(true);
+      showToast(`Loaded ${COURSES[slug].code}`);
+    }
+
+    function toggleDirectory() {
+      playClickTone(540, 0.05);
+      showJump = false;
+      mode = mode === "directory" ? "quiz" : "directory";
+      render();
+    }
+
+    function switchSection(targetMode) {
+      playClickTone(560, 0.045);
+      showJump = false;
+      isCardFlipped = false;
+      mode = targetMode;
+      render();
+    }
+
+    function updateNavTabs() {
+      const tabs = {
+        quiz: document.getElementById("tabQuiz"),
+        flashcards: document.getElementById("tabFlashcards"),
+        summary: document.getElementById("tabSummary")
+      };
+      const activeKey = (mode === "flashcards" || mode === "summary") ? mode : "quiz";
+      Object.entries(tabs).forEach(([key, el]) => {
+        if (!el) return;
+        if (key === activeKey) {
+          el.className = "py-2 px-3 rounded-full text-xs font-bold tracking-wide bg-teal-700 text-white shadow-2xs transition";
+        } else {
+          el.className = "py-2 px-3 rounded-full text-xs font-bold tracking-wide text-gray-600 hover:text-teal-800 hover:bg-teal-50/70 transition";
+        }
+      });
+    }
+
+    function getFlashcardDeck() {
+      const generatedFromCourse = COURSES[currentSlug].questions.map(item => ({
+        topic: item.section,
+        front: item.q.replace(/^\d+\.\s*/, ""),
+        back: item.options[item.answer]
+      }));
+      return [...CUSTOM_FLASHCARDS, ...generatedFromCourse];
+    }
+
+    function flipFlashcard() {
+      playClickTone(640, 0.04);
+      isCardFlipped = !isCardFlipped;
+      render();
+    }
+
+    function nextFlashcard() {
+      const deck = getFlashcardDeck();
+      playClickTone(560, 0.04);
+      flashcardIndex = (flashcardIndex + 1) % deck.length;
+      isCardFlipped = false;
+      render();
+    }
+
+    function prevFlashcard() {
+      const deck = getFlashcardDeck();
+      playClickTone(480, 0.04);
+      flashcardIndex = (flashcardIndex - 1 + deck.length) % deck.length;
+      isCardFlipped = false;
+      render();
+    }
+
+    function toggleJump() {
+      playClickTone(500, 0.04);
+      showJump = !showJump;
+      render();
+    }
+
+    function selectOption(optionIndex) {
+      playClickTone(600, 0.045);
+      userAnswers[currentIndex] = optionIndex;
+      render();
+    }
+
+    function jumpTo(idx) {
+      playClickTone(520, 0.04);
+      currentIndex = idx;
+      showJump = false;
+      render();
+    }
+
+    function prevQ() {
+      if (currentIndex > 0) {
+        playClickTone(470, 0.04);
+        currentIndex--;
+        showJump = false;
+        render();
+      }
+    }
+
+    function nextQ() {
+      if (currentIndex < activeQuestions.length - 1) {
+        playClickTone(540, 0.04);
+        currentIndex++;
+        showJump = false;
+        render();
+      } else {
+        playClickTone(660, 0.07);
+        mode = "results";
+        showJump = false;
+        render();
+      }
+    }
+
+    function openStudyCards() {
+      playClickTone(550, 0.045);
+      mode = "review";
+      render();
+    }
+
+    function retryMissed() {
+      const missed = activeQuestions.filter((item, idx) => userAnswers[idx] !== item.answer);
+      if (!missed.length) {
+        showToast("No missed questions to retry!");
+        return;
+      }
+      playClickTone(580, 0.05);
+      activeQuestions = missed;
+      userAnswers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      mode = "quiz";
+      showJump = false;
+      render();
+    }
+
+    function restartQuiz(silent = false) {
+      if (!silent) playClickTone(520, 0.05);
+      activeQuestions = [...COURSES[currentSlug].questions];
+      userAnswers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      flashcardIndex = 0;
+      isCardFlipped = false;
+      mode = "quiz";
+      showJump = false;
+      render();
+    }
+// ... existing code ... -->
+    // =========================================================================
+    // 5. VIEW RENDERING (QUESTION, RESULTS, STUDY CARDS, FLASHCARDS, SUMMARY, DIRECTORY)
+    // =========================================================================
+    function render() {
+      const view = document.getElementById("view");
+      const course = COURSES[currentSlug];
+      updateNavTabs();
+
+      // --- VIEW 0A: INTERACTIVE FLASHCARDS DECK ---
+      if (mode === "flashcards") {
+        const deck = getFlashcardDeck();
+        if (flashcardIndex >= deck.length) flashcardIndex = 0;
+        const card = deck[flashcardIndex];
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-block bg-teal-700 text-white text-[11px] font-bold tracking-wider px-3 py-1 rounded-full uppercase">
+                FLASHCARD ${flashcardIndex + 1} / ${deck.length}
+              </span>
+              <span class="text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full truncate max-w-[190px]">
+                ${card.topic}
+              </span>
+            </div>
+
+            <!-- Interactive Tap-to-Flip Card -->
+            <div onclick="flipFlashcard()" role="button" tabindex="0" aria-label="Flip flashcard"
+              class="flashcard-perspective cursor-pointer select-none my-2">
+              <div class="flashcard-inner min-h-[245px] sm:min-h-[260px] w-full ${isCardFlipped ? "is-flipped" : ""}">
+                <!-- Front Face (Question / Concept) -->
+                <div class="flashcard-face absolute inset-0 rounded-2xl border-2 border-teal-100 bg-gradient-to-br from-white to-teal-50/70 p-6 flex flex-col justify-between shadow-xs">
+                  <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-teal-700">
+                    <span>Prompt / Question</span>
+                    <span>Tap to flip ↻</span>
+                  </div>
+                  <p class="text-base sm:text-lg font-extrabold text-[#111315] leading-relaxed my-auto py-3">
+                    ${card.front}
+                  </p>
+                  <div class="text-[11px] text-gray-500 font-medium">
+                    ${course.code} • Radiography Department
+                  </div>
+                </div>
+
+                <!-- Back Face (Answer / Key Fact) -->
+                <div class="flashcard-face flashcard-back absolute inset-0 rounded-2xl border-2 border-teal-700 bg-teal-800 text-white p-6 flex flex-col justify-between shadow-md">
+                  <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-teal-200">
+                    <span>Answer / Key Concept</span>
+                    <span>Tap to flip ↺</span>
+                  </div>
+                  <p class="text-base sm:text-lg font-bold leading-relaxed my-auto py-3">
+                    ${card.back}
+                  </p>
+                  <div class="text-[11px] text-teal-200 font-medium">
+                    Verified BCH 201 Study Note
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flashcard Controls -->
+            <div class="grid grid-cols-3 gap-2.5 mt-4">
+              <button type="button" onclick="prevFlashcard()"
+                class="rounded-full py-3 px-3 bg-gray-100 hover:bg-gray-200/80 text-[#111315] text-xs font-bold transition">
+                ‹ Prev
+              </button>
+              <button type="button" onclick="flipFlashcard()"
+                class="rounded-full py-3 px-3 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">
+                ${isCardFlipped ? "Show Front" : "Flip Card"}
+              </button>
+              <button type="button" onclick="nextFlashcard()"
+                class="rounded-full py-3 px-3 bg-[#111315] hover:opacity-90 text-white text-xs font-bold transition">
+                Next ›
+              </button>
+            </div>
+
+            <button type="button" onclick="switchSection('quiz')"
+              class="mt-3 w-full rounded-full py-3 px-4 bg-teal-50 border border-teal-200 text-teal-900 text-xs font-bold uppercase tracking-wider hover:bg-teal-100/70 transition">
+              Switch to CBT Practice Questions →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW 0B: COURSE SUMMARY NOTES SECTION ---
+      if (mode === "summary") {
+        const filterTopics = ["ALL", ...COURSE_SUMMARIES.map(s => s.section)];
+        const visibleSummaries = selectedSummaryFilter === "ALL"
+          ? COURSE_SUMMARIES
+          : COURSE_SUMMARIES.filter(s => s.section === selectedSummaryFilter);
+
+        const filterPillsHtml = filterTopics.map(topic => {
+          const active = selectedSummaryFilter === topic;
+          const shortLabel = topic === "ALL" ? "All Topics" : topic.replace(/^\d+\.\s*/, "").replace(/\s*\(BCH.*\)$/, "");
+          return `
+            <button type="button" onclick="selectedSummaryFilter='${topic}'; playClickTone(520,0.04); render();"
+              class="px-3 py-1.5 rounded-full text-[11px] font-bold border transition whitespace-nowrap ${
+                active
+                  ? "bg-teal-700 text-white border-teal-700"
+                  : "bg-teal-50/70 text-teal-900 border-teal-200 hover:bg-teal-100/70"
+              }">
+              ${shortLabel}
+            </button>
+          `;
+        }).join("");
+
+        const summaryCardsHtml = visibleSummaries.map(block => `
+          <section class="p-4 rounded-2xl border border-teal-100 bg-teal-50/40">
+            <h3 class="text-xs font-extrabold tracking-wider uppercase text-teal-800 mb-2.5">
+              ${block.section}
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-[13px] text-gray-800 leading-relaxed">
+              ${block.points.map(pt => `
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-1.5 shrink-0"></span>
+                  <span>${pt}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </section>
+        `).join("");
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-block bg-[#111315] text-teal-300 text-[11px] font-bold tracking-wider px-3.5 py-1 rounded-full uppercase">
+                BCH 201 REVISION SUMMARY
+              </span>
+              <span class="text-[11px] font-semibold text-gray-500">${COURSE_SUMMARIES.length} Modules</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#111315] mb-1">High-Yield Course Notes</h2>
+            <p class="text-xs text-gray-500 mb-3">Condensed key points synthesized from your BCH 201 CA & Test 1 questions.</p>
+
+            <!-- Topic Filter Chips -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-3">
+              ${filterPillsHtml}
+            </div>
+
+            <!-- Scrollable Summary Blocks -->
+            <div class="flex flex-col gap-3 max-h-[54vh] overflow-y-auto pr-1">
+              ${summaryCardsHtml}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-4">
+              <button type="button" onclick="switchSection('flashcards')"
+                class="rounded-full py-3 px-4 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold uppercase tracking-wider transition">
+                Study Flashcards
+              </button>
+              <button type="button" onclick="switchSection('quiz')"
+                class="rounded-full py-3 px-4 bg-[#111315] hover:opacity-90 text-white text-xs font-bold uppercase tracking-wider transition">
+                Start CBT Test
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW A: COURSE DIRECTORY ---
+      if (mode === "directory") {
+        const itemsHtml = Object.entries(COURSES).map(([slug, c]) => {
+          const isSelected = slug === currentSlug;
+          return `
+            <button type="button" onclick="selectCourse('${slug}')"
+              class="option-card w-full flex items-center gap-3.5 text-left p-4 rounded-2xl border-[1.5px] ${isSelected ? "border-teal-700 bg-emerald-50/70" : "border-gray-200 bg-gray-50/70 hover:bg-gray-100/70"}">
+              <span class="w-9 h-9 rounded-full bg-[#111315] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                ${c.questions.length}
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-sm text-[#111315]">${c.code}</div>
+                <div class="text-xs text-gray-600 mt-0.5 leading-snug">${c.title}</div>
+                <div class="text-[11px] text-teal-700 font-semibold mt-1">/radiography-department/${slug}</div>
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <span class="inline-block bg-[#111315] text-white text-[11px] font-bold tracking-[0.09em] px-3.5 py-1.5 rounded-full uppercase">
+              RADIOGRAPHY DEPARTMENT
+            </span>
+            <h2 class="text-xl font-extrabold mt-3 mb-1 tracking-tight">BCH 201 Course Directory</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mb-4">Select a question bank below to launch your CBT session.</p>
+            <div class="flex flex-col gap-3">${itemsHtml}</div>
+            <button type="button" onclick="toggleDirectory()"
+              class="mt-5 w-full rounded-full py-3.5 px-5 bg-[#111315] text-white text-xs font-bold tracking-wider uppercase hover:opacity-90 transition">
+              Return to Active Test
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW B: CHALLENGE FINISHED / RESULTS SUMMARY ---
+      if (mode === "results") {
+        let correct = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        const missed = [];
+
+        activeQuestions.forEach((item, idx) => {
+          if (userAnswers[idx] === item.answer) {
+            correct++;
+            streak++;
+            if (streak > bestStreak) bestStreak = streak;
+          } else {
+            streak = 0;
+            missed.push(item);
+          }
+        });
+
+        const accuracy = Math.round((correct / activeQuestions.length) * 100);
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-7 text-center">
+            <!-- Circular Biochemistry / Radiography Emblem -->
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#111315] border-[3px] border-teal-700 flex items-center justify-center shadow-md">
+              <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+              </svg>
+            </div>
+
+            <span class="inline-block bg-[#111315] text-teal-300 text-[11px] font-bold tracking-[0.1em] px-4 py-1.5 rounded-full uppercase">
+              ${course.code} COMPLETED
+            </span>
+
+            <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight mt-3.5 leading-tight text-[#111315]">
+              CHALLENGE<br/>FINISHED!
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-2 max-w-[320px] mx-auto leading-relaxed">
+              Summary of your performance across ${course.title}.
+            </p>
+
+            <!-- 3 Performance Metric Cards -->
+            <div class="grid grid-cols-3 gap-2.5 my-6">
+              <div class="rounded-2xl bg-[#111315] text-white py-4 px-2 flex flex-col justify-center">
+                <span class="text-[10px] font-semibold tracking-widest text-gray-300 uppercase">Correct</span>
+                <span class="text-lg sm:text-xl font-extrabold mt-1.5 leading-tight">${correct} /<br/>${activeQuestions.length}</span>
+              </div>
+              <div class="rounded-2xl bg-[#f3f4f6] border border-gray-200 py-4 px-2 flex flex-col justify-center">
+                <span class="text-[10px] font-semibold tracking-widest text-gray-500 uppercase">Accuracy</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-teal-700 mt-2">${accuracy}%</span>
+              </div>
+              <div class="rounded-2xl bg-[#f3f4f6] border border-gray-200 py-4 px-2 flex flex-col justify-center">
+                <span class="text-[10px] font-semibold tracking-widest text-gray-500 uppercase leading-tight">Best<br/>Streak</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-[#111315] mt-1.5">${bestStreak} 🔥</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-3">
+              ${missed.length > 0 ? `
+                <button type="button" onclick="retryMissed()"
+                  class="w-full rounded-full py-3.5 px-5 bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                  </svg>
+                  <span>RETRY MISSED QUESTIONS (${missed.length})</span>
+                </button>
+              ` : ""}
+
+              <button type="button" onclick="restartQuiz()"
+                class="w-full rounded-full py-3.5 px-5 bg-[#111315] hover:opacity-90 text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition">
+                RESTART FULL CHALLENGE
+              </button>
+
+              <button type="button" onclick="openStudyCards()"
+                class="w-full rounded-full py-3.5 px-5 bg-white hover:bg-gray-50 text-[#111315] border border-gray-300 text-xs sm:text-sm font-bold tracking-wider uppercase transition">
+                REVIEW ALL STUDY CARDS
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW C: REVIEW ALL STUDY CARDS ---
+      if (mode === "review") {
+        const letters = ["A", "B", "C", "D"];
+        const cardsHtml = activeQuestions.map((item, idx) => {
+          const picked = userAnswers[idx];
+          const isCorrect = picked === item.answer;
+          return `
+            <div class="p-4 rounded-2xl border ${isCorrect ? "border-emerald-200 bg-emerald-50/40" : "border-rose-200 bg-rose-50/40"}">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">${item.section}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? "bg-teal-700 text-white" : "bg-rose-600 text-white"}">
+                  ${isCorrect ? "Correct" : picked === null ? "Skipped" : "Missed"}
+                </span>
+              </div>
+              <p class="font-bold text-sm text-[#111315] mb-2.5">${item.q}</p>
+              <div class="text-xs space-y-1">
+                <div class="font-semibold text-teal-800">
+                  ✓ Correct Answer: <span class="font-bold">${letters[item.answer]}. ${item.options[item.answer]}</span>
+                </div>
+                ${!isCorrect && picked !== null ? `
+                  <div class="text-rose-700">
+                    ✕ Your Selection: ${letters[picked]}. ${item.options[picked]}
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-[#111315] text-white text-[11px] font-bold tracking-wider px-3 py-1 rounded-full uppercase">
+                STUDY CARDS (${activeQuestions.length})
+              </span>
+              <button type="button" onclick="mode='results'; render();" class="text-xs font-bold text-teal-700 hover:underline">
+                ← Back to Summary
+              </button>
+            </div>
+            <div class="flex flex-col gap-3 max-h-[62vh] overflow-y-auto pr-1">
+              ${cardsHtml}
+            </div>
+            <button type="button" onclick="restartQuiz()"
+              class="mt-4 w-full rounded-full py-3.5 px-5 bg-[#111315] text-white text-xs font-bold tracking-wider uppercase">
+              Restart Full Challenge
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW D: ACTIVE CBT QUESTION SCREEN ---
+      const item = activeQuestions[currentIndex];
+      const answeredCount = userAnswers.filter(v => v !== null).length;
+      const letters = ["A", "B", "C", "D"];
+
+      const optionsHtml = item.options.map((opt, i) => {
+        const isSelected = userAnswers[currentIndex] === i;
+        return `
+          <button type="button" onclick="selectOption(${i})"
+            class="option-card w-full flex items-center gap-3.5 text-left px-4 py-3.5 rounded-2xl border-[1.5px] ${
+              isSelected
+                ? "border-teal-700 bg-emerald-50/80 shadow-xs"
+                : "border-gray-200 bg-[#fafafa] hover:border-gray-300 hover:bg-gray-50"
+            }">
+            <span class="w-8 h-8 rounded-full ${isSelected ? "bg-teal-700" : "bg-[#111315]"} text-white text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+              ${letters[i]}
+            </span>
+            <span class="text-[15px] font-medium text-[#111315] leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      const jumpDrawerHtml = showJump ? `
+        <div class="mt-3 pt-3 border-t border-gray-100">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-gray-500 mb-2 px-1">
+            <span>Tap a question number to jump:</span>
+            <span>${answeredCount} / ${activeQuestions.length} answered</span>
+          </div>
+          <div class="grid grid-cols-5 sm:grid-cols-6 gap-1.5 max-h-48 overflow-y-auto p-0.5">
+            ${activeQuestions.map((_, idx) => {
+              const isCurrent = idx === currentIndex;
+              const isAnswered = userAnswers[idx] !== null;
+              let btnStyle = "bg-gray-100 text-gray-800 border-gray-200";
+              if (isAnswered) btnStyle = "bg-teal-700 text-white border-teal-700";
+              if (isCurrent) btnStyle += " ring-2 ring-[#111315] ring-offset-1";
+              return `
+                <button type="button" onclick="jumpTo(${idx})"
+                  class="py-2 rounded-xl border text-xs font-bold transition ${btnStyle}">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      view.innerHTML = `
+        <div class="p-5 sm:p-6">
+          <!-- Course & Section Header -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-block text-[11px] font-bold tracking-wider uppercase text-teal-800 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full truncate">
+              ${item.section}
+            </span>
+            <span class="text-xs font-bold text-gray-400 shrink-0">
+              ${currentIndex + 1} / ${activeQuestions.length}
+            </span>
+          </div>
+
+          <!-- Question Prompt -->
+          <h2 class="text-[17px] sm:text-lg font-bold leading-relaxed text-[#111315] mb-5">
+            ${item.q}
+          </h2>
+
+          <!-- Answer Options A - D -->
+          <div class="flex flex-col gap-3">
+            ${optionsHtml}
+          </div>
+
+          <hr class="my-5 border-gray-100" />
+
+          <!-- Previous / Next Controls -->
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="prevQ()" ${currentIndex === 0 ? "disabled" : ""}
+              class="w-full rounded-full py-3.5 px-4 bg-[#f3f4f6] border border-gray-200 text-[#111315] text-sm font-bold flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-200/70 transition">
+              <span>‹</span>
+              <span>Previous</span>
+            </button>
+
+            <button type="button" onclick="nextQ()"
+              class="w-full rounded-full py-3.5 px-4 bg-[#111315] text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition">
+              <span>${currentIndex === activeQuestions.length - 1 ? "Finish" : "Next"}</span>
+              <span class="text-teal-400">›</span>
+            </button>
+          </div>
+
+          <!-- Jump to Any Question Pill Bar -->
+          <button type="button" onclick="toggleJump()"
+            class="mt-3 w-full rounded-full py-3 px-4 bg-white border border-gray-200 hover:border-gray-300 text-sm font-semibold text-[#111315] flex items-center justify-center gap-2.5 shadow-2xs transition">
+            <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            <span>Jump to any question</span>
+            <span class="bg-[#111315] text-white text-xs font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+              ${answeredCount} <span class="text-teal-400">★</span>
+            </span>
+          </button>
+
+          ${jumpDrawerHtml}
+        </div>
+      `;
+    }
+
+    // Initialize App on Load & Hash Changes
+    window.addEventListener("hashchange", loadCourseFromHash);
+    window.onload = function () {
+      loadCourseFromHash();
+    };
+  </script>
+</body>
+</html>
