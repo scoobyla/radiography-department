@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radiography Department CBT — Upper Limb Anatomy | © PANSHAK</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --ink: #111315;
+      --muted: #4b5563;
+      --border: #ccfbf1;
+      --soft: #f3f4f6;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf5;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(165deg, #ccfbf1 0%, #f0fdfa 45%, #ffffff 100%);
+    }
+
+    /* Subtle top accent bar matching reference card */
+    .card-top-accent {
+      background: linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #0f766e 100%);
+    }
+
+    /* Smooth transitions for interactive cards */
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+
+    /* 3D Flip Card Styling for Flashcards */
+    .flashcard-perspective {
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center px-3.5 py-4 sm:py-6 selection:bg-teal-700 selection:text-white">
+
+  <!-- Main Centered Mobile-First App Shell -->
+  <div class="w-full max-w-[480px] flex-1 flex flex-col">
+
+    <!-- Top Navigation Bar (Mode Tabs + Sound, Home, Directory) -->
+    <header class="flex flex-col gap-2.5 mb-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Route Pill Indicator showing radiography-department structure -->
+        <span id="routeBadge" class="inline-flex items-center px-3 py-1.5 rounded-full bg-white/90 border border-teal-200 text-[11px] font-semibold text-teal-900 shadow-2xs truncate max-w-[205px]">
+          /radiography-department
+        </span>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <!-- Sound Toggle Button -->
+          <button id="soundBtn" type="button" onclick="toggleSound()" aria-label="Toggle Sound" title="Toggle Sound Effects"
+            class="w-10 h-10 rounded-full bg-[#111315] text-white flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition">
+            <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            <svg id="soundIconOff" class="w-4 h-4 hidden text-gray-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+            </svg>
+          </button>
+
+          <!-- Home / Reset Button -->
+          <button type="button" onclick="restartQuiz()" aria-label="Restart Challenge" title="Restart CBT"
+            class="w-10 h-10 rounded-full bg-[#111315] text-white flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+          </button>
+
+          <!-- Directory Button -->
+          <button type="button" onclick="toggleDirectory()"
+            class="h-10 pl-2 pr-4 rounded-full bg-[#111315] text-white text-sm font-bold inline-flex items-center gap-2 shadow-sm hover:opacity-90 active:scale-95 transition">
+            <span class="w-7 h-7 rounded-full bg-white text-[#111315] flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+            </span>
+            <span>Directory</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Mode Switcher Bar: CBT Test | Flashcards | Summary -->
+      <nav aria-label="Study Modes" class="grid grid-cols-3 gap-1.5 bg-white/90 p-1.5 rounded-full border border-teal-200/80 shadow-2xs">
+        <button id="tabQuiz" type="button" onclick="switchSection('quiz')"
+          class="py-2 px-3 rounded-full text-xs font-bold tracking-wide transition">
+          📝 CBT Test
+        </button>
+        <button id="tabFlashcards" type="button" onclick="switchSection('flashcards')"
+          class="py-2 px-3 rounded-full text-xs font-bold tracking-wide transition">
+          🗂️ Flashcards
+        </button>
+        <button id="tabSummary" type="button" onclick="switchSection('summary')"
+          class="py-2 px-3 rounded-full text-xs font-bold tracking-wide transition">
+          📖 Summary
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Interactive Card Container -->
+    <main id="view" class="bg-white border border-teal-100 rounded-[26px] shadow-[0_14px_34px_rgba(15,118,110,0.08)] overflow-hidden relative">
+      <!-- Dynamic view rendered via JavaScript -->
+    </main>
+
+    <!-- Persistent Bottom Copyright Footer -->
+    <footer class="mt-7 text-center text-teal-950/70 text-xs px-2">
+      <p class="font-medium">Developed specifically for practice in Radiography Department.</p>
+      <div class="inline-flex items-center justify-center mt-2.5 bg-[#111315] text-white text-[11px] font-bold tracking-[0.16em] px-4 py-1.5 rounded-full shadow-xs">
+        © PANSHAK
+      </div>
+    </footer>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Message Box (Replaces alert()) -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastText" class="bg-[#111315] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COURSE & QUESTION BANK DATA (UPPER LIMB ANATOMY — 70 QUESTIONS)
+    // =========================================================================
+    const UPPER_LIMB_PART_1 = [
+      // SECTION 1: OSTEOLOGY & JOINTS (Q1 - Q15)
+      { section: "OSTEOLOGY & JOINTS", q: "1. Which of the following bones is NOT part of the pectoral girdle?", options: ["Clavicle", "Scapula", "Humerus", "None of the above"], answer: 2, explanation: "The pectoral (shoulder) girdle consists solely of the clavicle and scapula. The humerus is the bone of the free upper limb (arm)." },
+      { section: "OSTEOLOGY & JOINTS", q: "2. The surgical neck of the humerus is closely related to which nerve?", options: ["Radial nerve", "Axillary nerve", "Musculocutaneous nerve", "Median nerve"], answer: 1, explanation: "The axillary nerve and posterior circumflex humeral artery wind directly around the surgical neck of the humerus." },
+      { section: "OSTEOLOGY & JOINTS", q: "3. Which of the following structures passes through the suprascapular notch?", options: ["Suprascapular artery", "Axillary nerve", "Suprascapular nerve", "Circumflex scapular artery"], answer: 2, explanation: "The suprascapular nerve passes through the suprascapular notch inferior to the superior transverse scapular ligament, whereas the artery passes superior to it." },
+      { section: "OSTEOLOGY & JOINTS", q: "4. The anatomical snuffbox contains which of the following arteries?", options: ["Ulnar artery", "Brachial artery", "Radial artery", "Anterior interosseous artery"], answer: 2, explanation: "The radial artery courses obliquely across the floor of the anatomical snuffbox (over the scaphoid and trapezium) before entering the dorsum of the hand." },
+      { section: "OSTEOLOGY & JOINTS", q: "5. Which of the following carpal bones articulates directly with the radius?", options: ["Pisiform", "Scaphoid", "Hamate", "Capitate"], answer: 1, explanation: "The distal end of the radius articulates directly with the scaphoid and lunate to form the radiocarpal (wrist) joint." },
+      { section: "OSTEOLOGY & JOINTS", q: "6. The most commonly fractured carpal bone is the:", options: ["Lunate", "Scaphoid", "Pisiform", "Trapezoid"], answer: 1, explanation: "The scaphoid is the most frequently fractured carpal bone, typically resulting from a fall onto an outstretched hand (FOOSH)." },
+      { section: "OSTEOLOGY & JOINTS", q: "7. Which of the following bones is located on the medial side of the forearm in the anatomical position?", options: ["Radius", "Scaphoid", "Ulna", "Humerus"], answer: 2, explanation: "In the standard anatomical position (palms facing forward), the ulna lies medially (pinky side) and the radius lies laterally (thumb side)." },
+      { section: "OSTEOLOGY & JOINTS", q: "8. The olecranon process is a part of the:", options: ["Radius", "Humerus", "Ulna", "Scapula"], answer: 2, explanation: "The olecranon is the large curved proximal bony prominence of the ulna that forms the point of the elbow and receives the triceps brachii tendon." },
+      { section: "OSTEOLOGY & JOINTS", q: "9. The glenoid cavity articulates with the:", options: ["Head of the radius", "Head of the humerus", "Acromion", "Coracoid process"], answer: 1, explanation: "The shallow glenoid cavity of the scapula articulates with the head of the humerus to form the glenohumeral (shoulder) joint." },
+      { section: "OSTEOLOGY & JOINTS", q: "10. Which of the following is the largest carpal bone?", options: ["Scaphoid", "Lunate", "Capitate", "Hamate"], answer: 2, explanation: "The capitate, located centrally in the distal carpal row, is the largest of the eight carpal bones." },
+      { section: "OSTEOLOGY & JOINTS", q: "11. The elbow joint is classified as a:", options: ["Synovial pivot joint", "Synovial hinge joint", "Synovial saddle joint", "Synovial ball-and-socket joint"], answer: 1, explanation: "The humeroulnar and humeroradial articulations form a uniaxial synovial hinge joint allowing flexion and extension." },
+      { section: "OSTEOLOGY & JOINTS", q: "12. Which ligament prevents superior displacement of the humeral head by forming an arch over the shoulder joint?", options: ["Coracohumeral ligament", "Transverse humeral ligament", "Coracoacromial ligament", "Superior glenohumeral ligament"], answer: 2, explanation: "Together with the coracoid process and acromion, the coracoacromial ligament forms the protective coracoacromial arch preventing superior dislocation." },
+      { section: "OSTEOLOGY & JOINTS", q: "13. Which of the following structures forms the lateral boundary of the anatomical snuffbox?", options: ["Extensor pollicis longus", "Extensor pollicis brevis and abductor pollicis longus", "Flexor pollicis longus", "Extensor digitorum"], answer: 1, explanation: "The tendons of abductor pollicis longus and extensor pollicis brevis form the lateral (anterior) border, while extensor pollicis longus forms the medial (posterior) border." },
+      { section: "OSTEOLOGY & JOINTS", q: "14. The distal radioulnar joint is a:", options: ["Pivot synovial joint", "Hinge synovial joint", "Saddle synovial joint", "Condyloid synovial joint"], answer: 0, explanation: "Both proximal and distal radioulnar joints are uniaxial pivot synovial joints enabling pronation and supination of the forearm." },
+      { section: "OSTEOLOGY & JOINTS", q: "15. Which of the following bones does NOT participate directly in the wrist joint?", options: ["Scaphoid", "Lunate", "Triquetrum", "Pisiform"], answer: 3, explanation: "The pisiform is a sesamoid bone within the flexor carpi ulnaris tendon that articulates only with the triquetrum, not the wrist joint." },
+
+      // SECTION 2: MUSCLES OF UPPER LIMB (Q16 - Q30)
+      { section: "MUSCLES OF UPPER LIMB", q: "16. Which muscle initiates the first 15 degrees of shoulder abduction?", options: ["Deltoid", "Supraspinatus", "Infraspinatus", "Teres major"], answer: 1, explanation: "Supraspinatus (supplied by the suprascapular nerve) initiates the first 0°–15° of arm abduction before the deltoid takes over up to 90°." },
+      { section: "MUSCLES OF UPPER LIMB", q: "17. The primary action of the infraspinatus muscle is:", options: ["Medial rotation of the arm", "Lateral rotation of the arm", "Abduction of the arm", "Flexion of the arm"], answer: 1, explanation: "Infraspinatus and teres minor are the primary lateral (external) rotators of the humerus at the shoulder joint." },
+      { section: "MUSCLES OF UPPER LIMB", q: "18. Which of the following muscles is NOT part of the rotator cuff?", options: ["Supraspinatus", "Infraspinatus", "Teres major", "Subscapularis"], answer: 2, explanation: "The four SITS rotator cuff muscles are Supraspinatus, Infraspinatus, Teres minor, and Subscapularis—not teres major." },
+      { section: "MUSCLES OF UPPER LIMB", q: "19. The main nerve supply of the deltoid muscle is the:", options: ["Radial nerve", "Axillary nerve", "Musculocutaneous nerve", "Suprascapular nerve"], answer: 1, explanation: "The axillary nerve (C5, C6) innervates both the deltoid and teres minor muscles." },
+      { section: "MUSCLES OF UPPER LIMB", q: "20. Which muscle is the strongest supinator of the forearm when the elbow is flexed?", options: ["Brachialis", "Pronator teres", "Biceps brachii", "Flexor carpi radialis"], answer: 2, explanation: "Biceps brachii is the most powerful supinator of the forearm, especially when the elbow is flexed to 90°." },
+      { section: "MUSCLES OF UPPER LIMB", q: "21. Which muscle is the principal flexor of the elbow regardless of forearm position?", options: ["Biceps brachii", "Brachialis", "Brachioradialis", "Pronator teres"], answer: 1, explanation: "Because brachialis inserts onto the ulna (which does not rotate during pronation/supination), it is the pure workhorse flexor of the elbow in all forearm positions." },
+      { section: "MUSCLES OF UPPER LIMB", q: "22. The triceps brachii is supplied by the:", options: ["Median nerve", "Ulnar nerve", "Radial nerve", "Musculocutaneous nerve"], answer: 2, explanation: "All three heads of the triceps brachii in the posterior arm compartment are innervated by the radial nerve (C6–C8)." },
+      { section: "MUSCLES OF UPPER LIMB", q: "23. Which of the following muscles is responsible for pronation of the forearm?", options: ["Supinator", "Biceps brachii", "Pronator quadratus", "Brachialis"], answer: 2, explanation: "Pronator quadratus is the prime mover for forearm pronation, assisted by pronator teres." },
+      { section: "MUSCLES OF UPPER LIMB", q: "24. Which muscle inserts into the base of the fifth metacarpal?", options: ["Flexor carpi radialis", "Flexor carpi ulnaris", "Extensor carpi radialis longus", "Palmaris longus"], answer: 1, explanation: "Flexor carpi ulnaris inserts onto the pisiform, hook of the hamate, and base of the 5th metacarpal." },
+      { section: "MUSCLES OF UPPER LIMB", q: "25. Which of the following muscles is responsible for flexion of the distal interphalangeal joints of the fingers?", options: ["Flexor digitorum superficialis", "Flexor digitorum profundus", "Extensor digitorum", "Lumbricals"], answer: 1, explanation: "Flexor digitorum profundus is the only muscle capable of flexing the distal interphalangeal (DIP) joints of digits 2–5." },
+      { section: "MUSCLES OF UPPER LIMB", q: "26. Which muscle is responsible for extension of the thumb at the interphalangeal joint?", options: ["Abductor pollicis longus", "Extensor pollicis brevis", "Extensor pollicis longus", "Flexor pollicis longus"], answer: 2, explanation: "Extensor pollicis longus inserts into the base of the distal phalanx of the thumb, extending its interphalangeal (IP) joint." },
+      { section: "MUSCLES OF UPPER LIMB", q: "27. Which of the following muscles is supplied by the ulnar nerve?", options: ["Flexor carpi radialis", "Pronator teres", "Flexor carpi ulnaris", "Palmaris longus"], answer: 2, explanation: "In the anterior forearm, the ulnar nerve supplies only flexor carpi ulnaris and the medial half of flexor digitorum profundus." },
+      { section: "MUSCLES OF UPPER LIMB", q: "28. The lumbricals of the hand primarily perform which action?", options: ["Extend the metacarpophalangeal joints and flex the interphalangeal joints", "Flex the metacarpophalangeal joints and extend the interphalangeal joints", "Abduct the fingers", "Adduct the fingers"], answer: 1, explanation: "Lumbricals flex the MCP joints while extending both PIP and DIP joints (the 'lumbrical/intrinsic-plus' writing position)." },
+      { section: "MUSCLES OF UPPER LIMB", q: "29. Which muscle is responsible for opposition of the thumb?", options: ["Adductor pollicis", "Flexor pollicis longus", "Opponens pollicis", "Extensor pollicis longus"], answer: 2, explanation: "Opponens pollicis pulls the 1st metacarpal medially across the palm to oppose the thumb against the fingertips." },
+      { section: "MUSCLES OF UPPER LIMB", q: "30. The interossei muscles of the hand are responsible for:", options: ["Flexion and extension of the wrist", "Abduction and adduction of the fingers", "Flexion of the thumb", "Extension of the elbow"], answer: 1, explanation: "Dorsal interossei ABduct (DAB) and palmar interossei ADduct (PAD) the fingers relative to the axial line of the middle finger." }
+    ];
+
+    const UPPER_LIMB_PART_2 = [
+      // SECTION 3: BRACHIAL PLEXUS & NERVES (Q31 - Q45)
+      { section: "BRACHIAL PLEXUS & NERVES", q: "31. The brachial plexus is formed by the anterior rami of which spinal nerves?", options: ["C1–C4", "C5–T1", "T1–T5", "C4–C8"], answer: 1, explanation: "The brachial plexus arises from the anterior (ventral) primary rami of spinal nerves C5, C6, C7, C8, and T1." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "32. Which of the following is a branch of the posterior cord of the brachial plexus?", options: ["Musculocutaneous nerve", "Median nerve", "Axillary nerve", "Ulnar nerve"], answer: 2, explanation: "Branches of the posterior cord (STAR): Subscapular (upper & lower), Thoracodorsal, Axillary, and Radial nerves." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "33. The musculocutaneous nerve supplies which of the following muscles?", options: ["Triceps brachii", "Biceps brachii", "Deltoid", "Flexor carpi ulnaris"], answer: 1, explanation: "The musculocutaneous nerve (C5–C7) innervates all three anterior arm muscles: Coracobrachialis, Biceps brachii, and Brachialis (BBC)." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "34. Which nerve passes posterior to the medial epicondyle of the humerus?", options: ["Median nerve", "Radial nerve", "Ulnar nerve", "Musculocutaneous nerve"], answer: 2, explanation: "The ulnar nerve runs superficially in the groove behind the medial epicondyle ('funny bone') before entering the forearm." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "35. The median nerve passes through which of the following structures to enter the hand?", options: ["Guyon's canal", "Carpal tunnel", "Cubital tunnel", "Anatomical snuffbox"], answer: 1, explanation: "The median nerve passes deep to the flexor retinaculum inside the carpal tunnel alongside nine flexor tendons." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "36. The radial nerve supplies most of the muscles in which compartment of the arm?", options: ["Anterior compartment", "Posterior compartment", "Medial compartment", "Lateral compartment"], answer: 1, explanation: "The radial nerve innervates all muscles in the posterior extensor compartments of both the arm and forearm." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "37. Which nerve supplies the serratus anterior muscle?", options: ["Dorsal scapular nerve", "Long thoracic nerve", "Thoracodorsal nerve", "Suprascapular nerve"], answer: 1, explanation: "The long thoracic nerve (C5, C6, C7) descends on the superficial surface of serratus anterior to innervate it." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "38. Injury to the long thoracic nerve results in:", options: ["Wrist drop", "Claw hand", "Winged scapula", "Ape hand"], answer: 2, explanation: "Paralysis of serratus anterior prevents holding the medial border of the scapula against the thoracic wall, causing a winged scapula." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "39. The upper trunk of the brachial plexus is formed by:", options: ["C5 and C6", "C7 and C8", "C8 and T1", "C5 and T1"], answer: 0, explanation: "Roots C5 and C6 unite to form the upper trunk; C7 continues as the middle trunk; C8 and T1 form the lower trunk." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "40. Erb-Duchenne palsy commonly results from injury to which part of the brachial plexus?", options: ["Lower trunk", "Upper trunk", "Medial cord", "Posterior cord"], answer: 1, explanation: "Excessive widening of the neck-shoulder angle injures the upper trunk (C5–C6), producing the classic 'waiter's tip' deformity." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "41. Klumpke palsy is commonly associated with injury to:", options: ["C5–C6", "C7", "C8–T1", "C3–C4"], answer: 2, explanation: "Upward traction on the abducted arm injures the lower trunk (C8–T1), paralyzing intrinsic hand muscles and causing a claw hand." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "42. Which nerve supplies the thenar muscles responsible for thumb opposition?", options: ["Ulnar nerve", "Radial nerve", "Recurrent branch of median nerve", "Anterior interosseous nerve"], answer: 2, explanation: "The recurrent motor branch of the median nerve innervates abductor pollicis brevis, flexor pollicis brevis, and opponens pollicis." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "43. Which nerve supplies the first and second lumbricals of the hand?", options: ["Ulnar nerve", "Median nerve", "Radial nerve", "Axillary nerve"], answer: 1, explanation: "The median nerve supplies the lateral two lumbricals (1st & 2nd), while the deep branch of the ulnar nerve supplies the medial two (3rd & 4th)." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "44. The superficial branch of the radial nerve is primarily:", options: ["Motor", "Sensory", "Mixed", "Autonomic"], answer: 1, explanation: "The superficial branch of the radial nerve is purely cutaneous (sensory), supplying skin over the dorsolateral hand and proximal dorsal digits." },
+      { section: "BRACHIAL PLEXUS & NERVES", q: "45. Which of the following nerves supplies the skin over the lateral forearm?", options: ["Medial cutaneous nerve of the forearm", "Posterior cutaneous nerve of the forearm", "Lateral cutaneous nerve of the forearm", "Ulnar nerve"], answer: 2, explanation: "After innervating the anterior arm muscles, the musculocutaneous nerve continues distally as the lateral cutaneous nerve of the forearm." },
+
+      // SECTION 4: VASCULATURE & LYMPHATICS (Q46 - Q55)
+      { section: "VASCULATURE & LYMPHATICS", q: "46. The axillary artery begins at the lateral border of the:", options: ["First rib", "Second rib", "Clavicle", "Pectoralis minor"], answer: 0, explanation: "The subclavian artery becomes the axillary artery as it crosses the lateral border of the first rib." },
+      { section: "VASCULATURE & LYMPHATICS", q: "47. The axillary artery becomes the brachial artery at the:", options: ["Medial border of the first rib", "Lateral border of the first rib", "Inferior border of teres major", "Superior border of pectoralis minor"], answer: 2, explanation: "At the inferior (lower) border of the teres major muscle, the axillary artery continues into the arm as the brachial artery." },
+      { section: "VASCULATURE & LYMPHATICS", q: "48. Which artery is the largest branch of the third part of the axillary artery?", options: ["Superior thoracic artery", "Thoracoacromial artery", "Subscapular artery", "Lateral thoracic artery"], answer: 2, explanation: "The subscapular artery is the largest branch of the axillary artery, dividing into the circumflex scapular and thoracodorsal arteries." },
+      { section: "VASCULATURE & LYMPHATICS", q: "49. The brachial artery usually divides into the radial and ulnar arteries at the:", options: ["Axilla", "Mid-arm", "Cubital fossa", "Wrist"], answer: 2, explanation: "In the apex of the cubital fossa (opposite the neck of the radius), the brachial artery bifurcates into the radial and ulnar arteries." },
+      { section: "VASCULATURE & LYMPHATICS", q: "50. Which artery passes through the anatomical snuffbox?", options: ["Ulnar artery", "Radial artery", "Brachial artery", "Anterior interosseous artery"], answer: 1, explanation: "The radial artery traverses the floor of the anatomical snuffbox where its pulsations can be palpated against the scaphoid." },
+      { section: "VASCULATURE & LYMPHATICS", q: "51. The superficial palmar arch is formed mainly by the:", options: ["Radial artery", "Ulnar artery", "Brachial artery", "Anterior interosseous artery"], answer: 1, explanation: "The superficial palmar arch is primarily a continuation of the ulnar artery, completed laterally by the superficial palmar branch of the radial artery." },
+      { section: "VASCULATURE & LYMPHATICS", q: "52. Which superficial vein drains the lateral side of the upper limb?", options: ["Basilic vein", "Cephalic vein", "Axillary vein", "Brachial vein"], answer: 1, explanation: "The cephalic vein ascends along the lateral aspect of the forearm and arm, passing through the deltopectoral groove to enter the axillary vein." },
+      { section: "VASCULATURE & LYMPHATICS", q: "53. The median cubital vein connects the:", options: ["Radial and ulnar veins", "Cephalic and basilic veins", "Axillary and brachial veins", "Subclavian and axillary veins"], answer: 1, explanation: "The median cubital vein runs obliquely across the cubital fossa connecting the cephalic vein to the basilic vein and is commonly used for venipuncture." },
+      { section: "VASCULATURE & LYMPHATICS", q: "54. Most lymph from the upper limb drains initially into which group of axillary lymph nodes?", options: ["Apical nodes", "Central nodes", "Humeral nodes", "Pectoral nodes"], answer: 2, explanation: "The humeral (lateral) group of axillary lymph nodes receives almost all superficial and deep lymphatic drainage from the upper limb." },
+      { section: "VASCULATURE & LYMPHATICS", q: "55. The axillary vein becomes the subclavian vein at the:", options: ["Medial border of the first rib", "Lateral border of the first rib", "Inferior border of teres major", "Medial border of the clavicle"], answer: 1, explanation: "At the lateral border of the first rib, the axillary vein continues proximally as the subclavian vein." },
+
+      // SECTION 5: CLINICAL CORRELATIONS (Q56 - Q70)
+      { section: "CLINICAL CORRELATIONS", q: "56. A patient presents with wrist drop following a fracture of the shaft of the humerus. Which nerve is most likely injured?", options: ["Median nerve", "Ulnar nerve", "Radial nerve", "Axillary nerve"], answer: 2, explanation: "The radial nerve lies directly in the radial (spiral) groove of the humeral shaft; injury paralyzes wrist/finger extensors causing wrist drop." },
+      { section: "CLINICAL CORRELATIONS", q: "57. A patient has difficulty abducting the arm from 15° to 90° following a shoulder injury. Which muscle is most likely affected?", options: ["Supraspinatus", "Deltoid", "Teres major", "Subscapularis"], answer: 1, explanation: "While supraspinatus initiates 0°–15°, the acromial (middle) fibers of the deltoid are responsible for abducting the arm from 15° to 90°." },
+      { section: "CLINICAL CORRELATIONS", q: "58. A patient presents with numbness of the lateral 3½ fingers and weakness of thumb opposition. Which nerve is most likely compressed?", options: ["Ulnar nerve", "Radial nerve", "Median nerve", "Musculocutaneous nerve"], answer: 2, explanation: "Compression of the median nerve in carpal tunnel syndrome causes paresthesia over the palmar lateral 3½ digits and thenar muscle weakness." },
+      { section: "CLINICAL CORRELATIONS", q: "59. A patient sustains a fracture of the medial epicondyle of the humerus. Which nerve is most likely injured?", options: ["Radial nerve", "Median nerve", "Ulnar nerve", "Axillary nerve"], answer: 2, explanation: "Because the ulnar nerve passes directly posterior to the medial epicondyle, medial epicondyle fractures frequently damage it." },
+      { section: "CLINICAL CORRELATIONS", q: "60. A patient is unable to extend the wrist and fingers following a midshaft humeral fracture. Which nerve is most likely damaged?", options: ["Median nerve", "Radial nerve", "Ulnar nerve", "Musculocutaneous nerve"], answer: 1, explanation: "Midshaft humeral fractures jeopardize the radial nerve in the spiral groove, resulting in loss of wrist and MCP finger extension." },
+      { section: "CLINICAL CORRELATIONS", q: "61. A patient presents with loss of sensation over the skin covering the deltoid muscle following shoulder dislocation. Which nerve is injured?", options: ["Radial nerve", "Axillary nerve", "Median nerve", "Suprascapular nerve"], answer: 1, explanation: "Inferior shoulder dislocation can stretch the axillary nerve, causing sensory loss over the 'regimental badge' area over the lower deltoid." },
+      { section: "CLINICAL CORRELATIONS", q: "62. A patient is unable to oppose the thumb following a deep cut at the wrist. Which nerve branch is most likely injured?", options: ["Deep branch of ulnar nerve", "Recurrent branch of median nerve", "Superficial branch of radial nerve", "Anterior interosseous nerve"], answer: 1, explanation: "The recurrent branch of the median nerve lies superficially over the flexor retinaculum and supplies the thenar muscles for thumb opposition." },
+      { section: "CLINICAL CORRELATIONS", q: "63. A patient has difficulty abducting the fingers following an injury to the wrist. Which nerve is most likely affected?", options: ["Median nerve", "Radial nerve", "Ulnar nerve", "Musculocutaneous nerve"], answer: 2, explanation: "The deep branch of the ulnar nerve innervates all dorsal and palmar interossei responsible for finger abduction and adduction." },
+      { section: "CLINICAL CORRELATIONS", q: "64. A patient presents with weakness of elbow flexion and forearm supination following a traction injury to the upper limb. Which part of the brachial plexus is most likely injured?", options: ["Lower trunk", "Upper trunk", "Medial cord", "Posterior cord"], answer: 1, explanation: "Upper trunk (C5–C6) injury affects the musculocutaneous nerve (biceps brachii & brachialis), impairing elbow flexion and supination." },
+      { section: "CLINICAL CORRELATIONS", q: "65. Which structure is most likely injured in a fracture of the scaphoid bone?", options: ["Ulnar artery", "Radial artery", "Anterior interosseous artery", "Brachial artery"], answer: 1, explanation: "The radial artery runs directly across the scaphoid in the anatomical snuffbox and supplies its distal pole, risking avascular necrosis." },
+      { section: "CLINICAL CORRELATIONS", q: "66. A patient has difficulty flexing the distal interphalangeal joints of the index and middle fingers following an injury to the anterior interosseous nerve. Which muscle is affected?", options: ["Flexor digitorum superficialis", "Flexor digitorum profundus", "Flexor carpi ulnaris", "Palmaris longus"], answer: 1, explanation: "The anterior interosseous branch of the median nerve supplies the lateral half of flexor digitorum profundus (for index and middle DIP flexion)." },
+      { section: "CLINICAL CORRELATIONS", q: "67. A patient presents with inability to flex the thumb at the interphalangeal joint. Which muscle is most likely affected?", options: ["Extensor pollicis longus", "Abductor pollicis brevis", "Flexor pollicis longus", "Opponens pollicis"], answer: 2, explanation: "Flexor pollicis longus (innervated by the anterior interosseous nerve) inserts on the distal phalanx of the thumb to flex the IP joint." },
+      { section: "CLINICAL CORRELATIONS", q: "68. A patient sustains an injury to the radial nerve in the axilla. Which of the following functions is most likely impaired?", options: ["Thumb opposition", "Elbow extension", "Finger abduction", "Forearm pronation"], answer: 1, explanation: "High radial nerve injury in the axilla denervates all three heads of the triceps brachii, causing loss of elbow extension in addition to wrist drop." },
+      { section: "CLINICAL CORRELATIONS", q: "69. A patient presents with weakness of the flexor carpi ulnaris and medial half of flexor digitorum profundus. Which nerve is most likely injured?", options: ["Median nerve", "Radial nerve", "Ulnar nerve", "Axillary nerve"], answer: 2, explanation: "Both flexor carpi ulnaris and the medial half of flexor digitorum profundus (ring & little fingers) are innervated by the ulnar nerve." },
+      { section: "CLINICAL CORRELATIONS", q: "70. A patient sustains an injury to the posterior cord of the brachial plexus. Which of the following nerves may be affected?", options: ["Musculocutaneous and median nerves", "Ulnar and median nerves", "Axillary and radial nerves", "Median and ulnar nerves"], answer: 2, explanation: "The posterior cord terminates as the axillary nerve and radial nerve, so posterior cord lesions compromise both nerves." }
+    ];
+
+    // Complete 70-Question Upper Limb Anatomy Bank
+    const UPPER_LIMB_COMPLETE = [
+      ...UPPER_LIMB_PART_1,
+      ...UPPER_LIMB_PART_2
+    ];
+
+    const COURSES = {
+      "upper-limb-complete": {
+        code: "UPPER LIMB ANATOMY (70 Qs)",
+        title: "Complete Upper Limb Anatomy Practice Bank (Q1–Q70)",
+        institution: "Radiography Department • Gross Anatomy",
+        questions: UPPER_LIMB_COMPLETE
+      },
+      "upper-limb-osteology-muscles": {
+        code: "PART 1: BONES & MUSCLES (30 Qs)",
+        title: "Osteology, Joints & Muscles of the Upper Limb (Q1–Q30)",
+        institution: "Radiography Department • Gross Anatomy",
+        questions: UPPER_LIMB_PART_1
+      },
+      "upper-limb-nerves-vessels-clinical": {
+        code: "PART 2: NERVES, VESSELS & CLINICAL (40 Qs)",
+        title: "Brachial Plexus, Vasculature & Clinical Correlations (Q31–Q70)",
+        institution: "Radiography Department • Gross Anatomy",
+        questions: UPPER_LIMB_PART_2
+      }
+    };
+
+    // =========================================================================
+    // 1B. EDITABLE FLASHCARDS & COURSE SUMMARIES (UPPER LIMB ANATOMY)
+    //     -> Auto-synced with all 70 questions + custom notes you can edit anytime!
+    // =========================================================================
+    const CUSTOM_FLASHCARDS = [
+      { topic: "QUICK MNEMONIC • ROTATOR CUFF", front: "What are the 4 Rotator Cuff muscles (SITS) and which one initiates abduction?", back: "Supraspinatus (initiates 0°–15° abduction), Infraspinatus, Teres minor, and Subscapularis. (Teres major is NOT a rotator cuff muscle)." },
+      { topic: "QUICK MNEMONIC • HAND INTEROSSEI", front: "What is the action and nerve supply of the Dorsal vs. Palmar Interossei?", back: "DAB = Dorsal ABduct; PAD = Palmar ADduct. All interossei are supplied by the deep branch of the Ulnar nerve." },
+      { topic: "QUICK MNEMONIC • HUMERUS FRACTURES", front: "Which nerves are injured at: (1) Surgical neck, (2) Midshaft spiral groove, (3) Medial epicondyle?", back: "(1) Surgical neck → Axillary nerve; (2) Midshaft → Radial nerve (wrist drop); (3) Medial epicondyle → Ulnar nerve." }
+    ];
+
+    const COURSE_SUMMARIES = [
+      {
+        section: "1. OSTEOLOGY & JOINTS OF UPPER LIMB",
+        points: [
+          "Pectoral girdle = Clavicle + Scapula (the humerus belongs to the free upper limb). The glenoid cavity articulates with the humeral head; the coracoacromial ligament forms a protective arch preventing superior humeral dislocation.",
+          "Forearm bones: Radius is lateral; Ulna is medial and bears the olecranon process. Both proximal and distal radioulnar joints are uniaxial synovial pivot joints; the elbow joint is a synovial hinge joint.",
+          "Carpal bones: Scaphoid is the most commonly fractured carpal bone and articulates directly with the radius (alongside the lunate). Capitate is the largest carpal bone; Pisiform is a sesamoid bone that does NOT participate in the wrist joint.",
+          "Anatomical snuffbox: Bounded laterally by Abductor pollicis longus & Extensor pollicis brevis, medially by Extensor pollicis longus, and contains the Radial artery crossing the scaphoid."
+        ]
+      },
+      {
+        section: "2. MUSCLES & MOVEMENTS",
+        points: [
+          "Shoulder & Arm: Supraspinatus initiates 0°–15° abduction; Deltoid (axillary nerve) abducts 15°–90°. Infraspinatus laterally rotates the arm. Brachialis is the pure elbow flexor regardless of forearm position; Biceps brachii is the strongest supinator with a flexed elbow; Triceps brachii (radial nerve) extends the elbow.",
+          "Forearm & Hand: Pronator quadratus is the prime forearm pronator. Flexor carpi ulnaris inserts into the 5th metacarpal base and is supplied by the ulnar nerve. Flexor digitorum profundus flexes the DIP joints.",
+          "Intrinsic Hand Muscles: Lumbricals flex the MCP joints and extend the IP joints (1st & 2nd supplied by median nerve). Opponens pollicis opposes the thumb; Dorsal interossei abduct fingers (DAB) and Palmar interossei adduct fingers (PAD)."
+        ]
+      },
+      {
+        section: "3. BRACHIAL PLEXUS & PERIPHERAL NERVES",
+        points: [
+          "Brachial plexus roots: Anterior rami of C5–T1. Upper trunk (C5–C6) injury causes Erb-Duchenne palsy; Lower trunk (C8–T1) injury causes Klumpke palsy.",
+          "Major branches: Posterior cord gives Axillary & Radial nerves (radial nerve supplies posterior arm/forearm compartments; superficial radial branch is sensory). Musculocutaneous nerve supplies anterior arm muscles and continues as the lateral cutaneous nerve of the forearm.",
+          "Median & Ulnar nerves: Median nerve enters the hand via the carpal tunnel and supplies the thenar muscles via its recurrent branch. Ulnar nerve passes posterior to the medial epicondyle. Long thoracic nerve supplies serratus anterior (injury → winged scapula)."
+        ]
+      },
+      {
+        section: "4. VASCULATURE, LYMPHATICS & CLINICAL PEARLS",
+        points: [
+          "Arterial pathway: Subclavian artery → Axillary artery at lateral border of 1st rib (largest branch: subscapular artery) → Brachial artery at inferior border of teres major → bifurcates in the cubital fossa into Radial & Ulnar arteries. Ulnar artery forms most of the superficial palmar arch.",
+          "Venous & Lymphatic drainage: Cephalic vein drains laterally; Basilic vein drains medially; Median cubital vein connects them in the cubital fossa. Axillary vein becomes subclavian vein at lateral border of 1st rib. Most upper limb lymph drains first into the humeral (lateral) axillary nodes.",
+          "High-yield clinical injuries: Midshaft humeral fracture → Radial nerve (wrist drop). Carpal tunnel compression → Median nerve (lateral 3½ finger numbness + weak thumb opposition). Scaphoid fracture → Radial artery injury / avascular necrosis."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LIGHTWEIGHT WEB AUDIO CLICK FEEDBACK
+    // =========================================================================
+    let currentSlug = "upper-limb-complete";
+    let activeQuestions = [...COURSES[currentSlug].questions];
+    let userAnswers = Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let mode = "quiz"; // "quiz" | "results" | "review" | "directory" | "flashcards" | "summary"
+    let showJump = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // Flashcard deck state
+    let flashcardIndex = 0;
+    let isCardFlipped = false;
+    let selectedSummaryFilter = "ALL";
+
+    // =========================================================================
+    // 3. SOUND EFFECTS, TOAST NOTIFICATIONS & URL HASH ROUTING
+    // =========================================================================
+    function playTone(freq = 520, duration = 0.06, type = "sine") {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio restrictions if blocked
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const iconOn = document.getElementById("soundIconOn");
+      const iconOff = document.getElementById("soundIconOff");
+      if (iconOn) iconOn.classList.toggle("hidden", !soundEnabled);
+      if (iconOff) iconOff.classList.toggle("hidden", soundEnabled);
+      if (soundEnabled) playTone(660, 0.08);
+      showToast(soundEnabled ? "Sound effects enabled" : "Sound muted");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const text = document.getElementById("toastText");
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove("opacity-0");
+      box.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove("opacity-100");
+        box.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    function loadCourseFromHash() {
+      const rawHash = window.location.hash || "";
+      const slug = rawHash.replace("#/radiography-department/", "").split("?")[0];
+      if (COURSES[slug]) {
+        currentSlug = slug;
+      } else {
+        window.location.hash = `#/radiography-department/${currentSlug}`;
+      }
+      updateRouteBadge();
+      restartQuiz(false);
+    }
+
+    function updateRouteBadge() {
+      const badge = document.getElementById("routeBadge");
+      if (badge) {
+        badge.textContent = `/radiography-department/${currentSlug}`;
+      }
+    }
+
+    function updateNavTabs() {
+      const tabs = {
+        quiz: document.getElementById("tabQuiz"),
+        flashcards: document.getElementById("tabFlashcards"),
+        summary: document.getElementById("tabSummary")
+      };
+      const activeKey = (mode === "results" || mode === "review") ? "quiz" : mode;
+      Object.entries(tabs).forEach(([key, el]) => {
+        if (!el) return;
+        if (key === activeKey) {
+          el.className = "py-2 px-3 rounded-full text-xs font-bold tracking-wide bg-teal-700 text-white shadow-xs transition";
+        } else {
+          el.className = "py-2 px-3 rounded-full text-xs font-bold tracking-wide text-teal-950/75 hover:bg-teal-50 transition";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION, QUIZ CONTROLS, FLASHCARDS & SUMMARY ACTIONS
+    // =========================================================================
+    function switchSection(newMode) {
+      playTone(540, 0.05);
+      mode = newMode;
+      showJump = false;
+      isCardFlipped = false;
+      render();
+    }
+
+    function selectCourse(slug) {
+      if (!COURSES[slug]) return;
+      currentSlug = slug;
+      window.location.hash = `#/radiography-department/${slug}`;
+      updateRouteBadge();
+      playTone(620, 0.07);
+      restartQuiz(false);
+      showToast(`Loaded ${COURSES[slug].code}`);
+    }
+
+    function toggleDirectory() {
+      playTone(500, 0.05);
+      mode = mode === "directory" ? "quiz" : "directory";
+      showJump = false;
+      render();
+    }
+
+    function toggleJump() {
+      playTone(460, 0.04);
+      showJump = !showJump;
+      render();
+    }
+
+    function selectOption(optionIdx) {
+      userAnswers[currentIndex] = optionIdx;
+      const isRight = optionIdx === activeQuestions[currentIndex].answer;
+      playTone(isRight ? 680 : 280, 0.08, isRight ? "sine" : "triangle");
+      render();
+    }
+
+    function prevQ() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showJump = false;
+        playTone(440, 0.04);
+        render();
+      }
+    }
+
+    function nextQ() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        showJump = false;
+        playTone(520, 0.04);
+        render();
+      } else {
+        mode = "results";
+        showJump = false;
+        playTone(720, 0.12);
+        render();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      showJump = false;
+      playTone(500, 0.04);
+      render();
+    }
+
+    function restartQuiz(notify = true) {
+      activeQuestions = [...COURSES[currentSlug].questions];
+      userAnswers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      mode = "quiz";
+      showJump = false;
+      flashcardIndex = 0;
+      isCardFlipped = false;
+      if (notify) {
+        playTone(600, 0.07);
+        showToast("Challenge restarted");
+      }
+      render();
+    }
+
+    function retryMissed() {
+      const missed = activeQuestions.filter((item, idx) => userAnswers[idx] !== item.answer);
+      if (!missed.length) {
+        showToast("No missed questions to retry!");
+        return;
+      }
+      activeQuestions = missed;
+      userAnswers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      mode = "quiz";
+      showJump = false;
+      playTone(580, 0.08);
+      showToast(`Retrying ${missed.length} missed question(s)`);
+      render();
+    }
+
+    function openStudyCards() {
+      playTone(540, 0.06);
+      mode = "review";
+      render();
+    }
+
+    function getFlashcardDeck() {
+      const generatedFromCourse = COURSES[currentSlug].questions.map(item => ({
+        topic: item.section,
+        front: item.q.replace(/^\d+\.\s*/, ""),
+        back: `${item.options[item.answer]} — ${item.explanation}`
+      }));
+      return [...CUSTOM_FLASHCARDS, ...generatedFromCourse];
+    }
+
+    function flipFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      playTone(isCardFlipped ? 620 : 480, 0.05);
+      render();
+    }
+
+    function prevFlashcard() {
+      const deck = getFlashcardDeck();
+      flashcardIndex = (flashcardIndex - 1 + deck.length) % deck.length;
+      isCardFlipped = false;
+      playTone(440, 0.04);
+      render();
+    }
+
+    function nextFlashcard() {
+      const deck = getFlashcardDeck();
+      flashcardIndex = (flashcardIndex + 1) % deck.length;
+      isCardFlipped = false;
+      playTone(520, 0.04);
+      render();
+    }
+
+    function setSummaryFilter(sec) {
+      selectedSummaryFilter = sec;
+      playTone(480, 0.04);
+      render();
+    }
+
+    // =========================================================================
+    // 5. MAIN UI RENDERER
+    // =========================================================================
+    function render() {
+      const view = document.getElementById("view");
+      const course = COURSES[currentSlug];
+      updateNavTabs();
+
+      // --- VIEW A: COURSE DIRECTORY ---
+      if (mode === "directory") {
+        const listHtml = Object.entries(COURSES).map(([slug, c]) => {
+          const isActive = slug === currentSlug;
+          return `
+            <button type="button" onclick="selectCourse('${slug}')"
+              class="option-card w-full flex items-center gap-3.5 text-left p-4 rounded-2xl border-[1.5px] ${
+                isActive ? "border-teal-700 bg-emerald-50/70" : "border-gray-200 bg-[#fafafa] hover:border-gray-300"
+              }">
+              <span class="w-9 h-9 rounded-full ${isActive ? "bg-teal-700" : "bg-[#111315]"} text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                UL
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm text-[#111315] truncate">${c.code}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-gray-700 shrink-0">
+                    ${c.questions.length} Qs
+                  </span>
+                </div>
+                <p class="text-xs text-gray-500 mt-0.5 truncate">${c.title}</p>
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-6">
+            <span class="inline-block bg-[#111315] text-white text-[11px] font-bold tracking-[0.08em] px-3.5 py-1.5 rounded-full uppercase">
+              RADIOGRAPHY DEPARTMENT
+            </span>
+            <h1 class="text-xl font-extrabold tracking-tight mt-3 text-[#111315]">Course Directory</h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1 mb-5 leading-relaxed">
+              Select an Upper Limb Anatomy practice module below.
+            </p>
+            <div class="flex flex-col gap-3">
+              ${listHtml}
+            </div>
+            <button type="button" onclick="mode='quiz'; render();"
+              class="mt-5 w-full rounded-full py-3.5 px-5 bg-[#111315] text-white text-xs font-bold tracking-wider uppercase hover:opacity-90 transition">
+              Return to Active CBT
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW A2: FLASHCARDS MODE ---
+      if (mode === "flashcards") {
+        const deck = getFlashcardDeck();
+        const card = deck[flashcardIndex] || deck[0];
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-block bg-teal-700 text-white text-[11px] font-bold tracking-wider px-3 py-1 rounded-full uppercase">
+                FLASHCARDS • ${flashcardIndex + 1} OF ${deck.length}
+              </span>
+              <span class="text-[11px] font-semibold text-teal-800 truncate max-w-[175px]">
+                ${card.topic}
+              </span>
+            </div>
+
+            <div onclick="flipFlashcard()" class="flashcard-perspective cursor-pointer select-none my-2">
+              <div class="flashcard-inner ${isCardFlipped ? "is-flipped" : ""} min-h-[235px]">
+                <!-- Front Face -->
+                <div class="flashcard-face w-full min-h-[235px] rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-white to-teal-50/60 p-6 flex flex-col justify-between shadow-xs">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-teal-700 uppercase tracking-wider">
+                    <span>Prompt / Concept</span>
+                    <span>Tap to flip ↻</span>
+                  </div>
+                  <p class="text-base sm:text-lg font-bold text-[#111315] text-center leading-relaxed my-4">
+                    ${card.front}
+                  </p>
+                  <div class="text-center text-[11px] text-gray-400 font-medium">
+                    Radiography Department • Upper Limb Study Deck
+                  </div>
+                </div>
+
+                <!-- Back Face -->
+                <div class="flashcard-face flashcard-back absolute inset-0 w-full min-h-[235px] rounded-2xl border-2 border-teal-700 bg-teal-800 text-white p-6 flex flex-col justify-between shadow-sm">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-teal-200 uppercase tracking-wider">
+                    <span>Key Answer & Explanation</span>
+                    <span>Tap to flip back ↺</span>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-center leading-relaxed my-3">
+                    ${card.back}
+                  </p>
+                  <div class="text-center text-[11px] text-teal-200/80 font-medium">
+                    © PANSHAK
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 mt-4">
+              <button type="button" onclick="prevFlashcard()"
+                class="rounded-full py-3 px-3 bg-teal-50 border border-teal-200 text-teal-950 text-xs font-bold hover:bg-teal-100 transition">
+                ‹ Prev
+              </button>
+              <button type="button" onclick="flipFlashcard()"
+                class="rounded-full py-3 px-3 bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition">
+                Flip Card
+              </button>
+              <button type="button" onclick="nextFlashcard()"
+                class="rounded-full py-3 px-3 bg-[#111315] text-white text-xs font-bold hover:opacity-90 transition">
+                Next ›
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW A3: COURSE SUMMARY MODE ---
+      if (mode === "summary") {
+        const sections = ["ALL", ...COURSE_SUMMARIES.map(s => s.section)];
+        const filteredSummaries = selectedSummaryFilter === "ALL"
+          ? COURSE_SUMMARIES
+          : COURSE_SUMMARIES.filter(s => s.section === selectedSummaryFilter);
+
+        const filterPillsHtml = sections.map(sec => {
+          const active = sec === selectedSummaryFilter;
+          const shortLabel = sec === "ALL" ? "All Topics" : sec.replace(/^\d+\.\s*/, "");
+          return `
+            <button type="button" onclick="setSummaryFilter('${sec.replace(/'/g, "\\'")}')"
+              class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition ${
+                active
+                  ? "bg-teal-700 text-white shadow-2xs"
+                  : "bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100"
+              }">
+              ${shortLabel}
+            </button>
+          `;
+        }).join("");
+
+        const summaryBlocksHtml = filteredSummaries.map(block => `
+          <div class="p-4 rounded-2xl border border-teal-100 bg-teal-50/40">
+            <h3 class="text-xs font-extrabold tracking-wider uppercase text-teal-800 mb-2.5">
+              ${block.section}
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-[13px] text-gray-800 leading-relaxed">
+              ${block.points.map(pt => `
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-1.5 shrink-0"></span>
+                  <span>${pt}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `).join("");
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-block bg-[#111315] text-white text-[11px] font-bold tracking-wider px-3 py-1 rounded-full uppercase">
+                UPPER LIMB SUMMARY
+              </span>
+              <span class="text-[11px] font-semibold text-teal-700">Quick Revision Notes</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-3">
+              ${filterPillsHtml}
+            </div>
+
+            <div class="flex flex-col gap-3 max-h-[58vh] overflow-y-auto pr-1">
+              ${summaryBlocksHtml}
+            </div>
+
+            <button type="button" onclick="switchSection('quiz')"
+              class="mt-4 w-full rounded-full py-3.5 px-5 bg-teal-700 text-white text-xs font-bold tracking-wider uppercase hover:bg-teal-800 transition">
+              Practice Questions Now ›
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW B: CHALLENGE FINISHED / RESULTS SUMMARY ---
+      if (mode === "results") {
+        let correct = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        let missedCount = 0;
+
+        activeQuestions.forEach((item, idx) => {
+          if (userAnswers[idx] === item.answer) {
+            correct++;
+            streak++;
+            if (streak > bestStreak) bestStreak = streak;
+          } else {
+            streak = 0;
+            missedCount++;
+          }
+        });
+
+        const total = activeQuestions.length;
+        const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+        view.innerHTML = `
+          <div class="h-2 card-top-accent w-full"></div>
+          <div class="p-6 sm:p-7 text-center">
+            <div class="w-16 h-16 rounded-full bg-[#111315] border-[3px] border-teal-600 mx-auto mb-4 flex items-center justify-center shadow-md">
+              <svg class="w-8 h-8 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/>
+              </svg>
+            </div>
+
+            <span class="inline-block bg-[#111315] text-teal-300 text-[11px] font-bold tracking-[0.1em] px-4 py-1.5 rounded-full uppercase">
+              ${course.code} COMPLETED
+            </span>
+
+            <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight mt-3.5 leading-tight text-[#111315]">
+              CHALLENGE<br/>FINISHED!
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-2 max-w-[320px] mx-auto leading-relaxed">
+              Summary of your performance across ${course.title}.
+            </p>
+
+            <div class="grid grid-cols-3 gap-2.5 my-6">
+              <div class="rounded-2xl bg-[#111315] text-white py-4 px-2 flex flex-col justify-center">
+                <span class="text-[10px] font-bold tracking-[0.08em] uppercase text-gray-300">CORRECT</span>
+                <div class="text-lg sm:text-xl font-extrabold mt-1.5 leading-snug">
+                  ${correct} /<br/>${total}
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#f3f4f6] border border-gray-200/80 py-4 px-2 flex flex-col justify-center">
+                <span class="text-[10px] font-bold tracking-[0.08em] uppercase text-gray-500">ACCURACY</span>
+                <div class="text-xl sm:text-2xl font-extrabold text-teal-700 mt-2">
+                  ${accuracy}%
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#f3f4f6] border border-gray-200/80 py-4 px-2 flex flex-col justify-center">
+                <span class="text-[10px] font-bold tracking-[0.08em] uppercase text-gray-500 leading-tight">BEST<br/>STREAK</span>
+                <div class="text-xl sm:text-2xl font-extrabold text-[#111315] mt-1.5">
+                  ${bestStreak} 🔥
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              ${missedCount > 0 ? `
+                <button type="button" onclick="retryMissed()"
+                  class="w-full rounded-full py-3.5 px-5 bg-[#0f766e] hover:bg-[#0d655e] text-white text-xs sm:text-[13px] font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                  </svg>
+                  <span>RETRY MISSED QUESTIONS (${missedCount})</span>
+                </button>
+              ` : ""}
+
+              <button type="button" onclick="restartQuiz()"
+                class="w-full rounded-full py-3.5 px-5 bg-[#111315] hover:opacity-90 text-white text-xs sm:text-[13px] font-bold tracking-wider uppercase shadow-sm transition">
+                RESTART FULL CHALLENGE
+              </button>
+
+              <button type="button" onclick="openStudyCards()"
+                class="w-full rounded-full py-3.5 px-5 bg-white hover:bg-gray-50 text-[#111315] border border-gray-300 text-xs sm:text-[13px] font-bold tracking-wider uppercase transition">
+                REVIEW ALL STUDY CARDS
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW C: REVIEW ALL STUDY CARDS ---
+      if (mode === "review") {
+        const cardsHtml = activeQuestions.map((item, idx) => {
+          const picked = userAnswers[idx];
+          const isCorrect = picked === item.answer;
+          const letters = ["A", "B", "C", "D"];
+          return `
+            <div class="p-4 rounded-2xl border ${isCorrect ? "border-teal-200 bg-emerald-50/50" : "border-rose-200 bg-rose-50/40"}">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">${item.section}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? "bg-teal-700 text-white" : "bg-rose-600 text-white"}">
+                  ${isCorrect ? "Correct" : picked === null ? "Unanswered" : "Missed"}
+                </span>
+              </div>
+              <p class="text-sm font-bold text-[#111315] leading-snug mb-2">${item.q}</p>
+              <div class="text-xs space-y-1">
+                <div class="font-semibold text-teal-800">
+                  ✓ Correct Answer: ${letters[item.answer]}. ${item.options[item.answer]}
+                </div>
+                ${!isCorrect && picked !== null ? `
+                  <div class="font-medium text-rose-700">
+                    ✕ Your Answer: ${letters[picked]}. ${item.options[picked]}
+                  </div>
+                ` : ""}
+                <div class="text-gray-600 pt-1 leading-relaxed">
+                  <span class="font-semibold text-gray-800">Explanation:</span> ${item.explanation}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-block bg-[#111315] text-white text-[11px] font-bold tracking-wider px-3 py-1 rounded-full uppercase">
+                STUDY CARD REVIEW
+              </span>
+              <button type="button" onclick="mode='results'; render();" class="text-xs font-bold text-teal-700 hover:underline">
+                ← Back to Score
+              </button>
+            </div>
+            <div class="flex flex-col gap-3 max-h-[60vh] overflow-y-auto pr-1">
+              ${cardsHtml}
+            </div>
+            <button type="button" onclick="restartQuiz()"
+              class="mt-4 w-full rounded-full py-3.5 px-5 bg-[#111315] text-white text-xs font-bold tracking-wider uppercase hover:opacity-90 transition">
+              Restart Challenge
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW D: ACTIVE CBT QUESTION SCREEN ---
+      const item = activeQuestions[currentIndex];
+      const selectedIdx = userAnswers[currentIndex];
+      const hasAnswered = selectedIdx !== null;
+      const isCorrectChoice = hasAnswered && selectedIdx === item.answer;
+      const answeredCount = userAnswers.filter(v => v !== null).length;
+      const letters = ["A", "B", "C", "D"];
+
+      const optionsHtml = item.options.map((opt, i) => {
+        const isSelected = selectedIdx === i;
+        const isRightOption = item.answer === i;
+
+        let cardClass = "border-gray-200 bg-[#fafafa] hover:border-teal-400";
+        let badgeClass = "bg-[#111315] text-white";
+        let statusTag = "";
+
+        if (hasAnswered) {
+          if (isRightOption) {
+            cardClass = "border-teal-600 bg-emerald-50/90 ring-1 ring-teal-600/20";
+            badgeClass = "bg-teal-700 text-white";
+            statusTag = `<span class="ml-auto text-[11px] font-extrabold text-teal-700 shrink-0">✓ Correct</span>`;
+          } else if (isSelected && !isRightOption) {
+            cardClass = "border-rose-500 bg-rose-50/90 ring-1 ring-rose-500/20";
+            badgeClass = "bg-rose-600 text-white";
+            statusTag = `<span class="ml-auto text-[11px] font-extrabold text-rose-600 shrink-0">✕ Wrong</span>`;
+          } else {
+            cardClass = "border-gray-200 bg-[#fafafa] opacity-75";
+          }
+        }
+
+        return `
+          <button type="button" onclick="selectOption(${i})"
+            class="option-card w-full flex items-center gap-3.5 text-left p-3.5 sm:p-4 rounded-2xl border-[1.5px] ${cardClass}">
+            <span class="w-8 h-8 rounded-full ${badgeClass} text-xs font-extrabold flex items-center justify-center shrink-0">
+              ${letters[i]}
+            </span>
+            <span class="text-sm sm:text-[15px] font-medium text-[#111315] leading-snug flex-1">
+              ${opt}
+            </span>
+            ${statusTag}
+          </button>
+        `;
+      }).join("");
+
+      const feedbackHtml = hasAnswered ? `
+        <div class="mt-4 p-4 rounded-2xl border ${
+          isCorrectChoice ? "border-teal-200 bg-emerald-50/80 text-teal-950" : "border-rose-200 bg-rose-50/80 text-rose-950"
+        }">
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider mb-1 ${
+            isCorrectChoice ? "text-teal-800" : "text-rose-700"
+          }">
+            <span>${isCorrectChoice ? "✓ Correct Answer!" : `✕ Incorrect — Correct Option: ${letters[item.answer]}`}</span>
+          </div>
+          ${!isCorrectChoice ? `
+            <p class="text-xs font-bold text-[#111315] mb-1">
+              ${letters[item.answer]}. ${item.options[item.answer]}
+            </p>
+          ` : ""}
+          <p class="text-xs leading-relaxed text-gray-700">
+            <span class="font-bold text-gray-900">Explanation:</span> ${item.explanation}
+          </p>
+        </div>
+      ` : "";
+
+      const jumpDrawerHtml = showJump ? `
+        <div class="mt-3 p-3.5 rounded-2xl bg-teal-50/60 border border-teal-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-900">Question Navigator</span>
+            <span class="text-[11px] font-semibold text-teal-700">${answeredCount} of ${activeQuestions.length} answered</span>
+          </div>
+          <div class="grid grid-cols-5 sm:grid-cols-7 gap-1.5 max-h-44 overflow-y-auto pr-0.5">
+            ${activeQuestions.map((qItem, idx) => {
+              const ans = userAnswers[idx];
+              const isCurrent = idx === currentIndex;
+              let btnStyle = "bg-white text-gray-800 border-gray-200 hover:bg-gray-100";
+              if (ans !== null) {
+                btnStyle = ans === qItem.answer
+                  ? "bg-teal-700 text-white border-teal-700"
+                  : "bg-rose-600 text-white border-rose-600";
+              }
+              return `
+                <button type="button" onclick="jumpTo(${idx})"
+                  class="py-2 rounded-xl text-xs font-bold border transition ${btnStyle} ${
+                    isCurrent ? "ring-2 ring-[#111315] ring-offset-1" : ""
+                  }">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      view.innerHTML = `
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-block bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-full uppercase">
+              ${item.section}
+            </span>
+            <span class="text-xs font-bold text-gray-400">
+              ${currentIndex + 1} / ${activeQuestions.length}
+            </span>
+          </div>
+
+          <h2 class="text-base sm:text-[17px] font-bold text-[#111315] leading-relaxed mb-5">
+            ${item.q}
+          </h2>
+
+          <div class="flex flex-col gap-3">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+
+          <div class="border-t border-gray-100 my-5"></div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="prevQ()" ${currentIndex === 0 ? "disabled" : ""}
+              class="rounded-full py-3.5 px-4 bg-[#f3f4f6] border border-gray-200 text-[#111315] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-40 hover:bg-gray-200/70 transition">
+              <span>‹</span>
+              <span>Previous</span>
+            </button>
+
+            <button type="button" onclick="nextQ()"
+              class="rounded-full py-3.5 px-4 bg-[#111315] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 hover:opacity-90 transition">
+              <span>${currentIndex === activeQuestions.length - 1 ? "Finish" : "Next"}</span>
+              <span class="text-teal-400">›</span>
+            </button>
+          </div>
+
+          <button type="button" onclick="toggleJump()"
+            class="mt-3 w-full rounded-full py-3 px-4 bg-white border border-gray-200 hover:border-teal-400 text-[#111315] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2.5 transition">
+            <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            <span>Jump to any question</span>
+            <span class="bg-[#111315] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+              <span>${answeredCount}</span>
+              <span class="text-teal-400">★</span>
+            </span>
+          </button>
+
+          ${jumpDrawerHtml}
+        </div>
+      `;
+    }
+
+    // Initialize routing and render first view on load
+    window.addEventListener("hashchange", loadCourseFromHash);
+    loadCourseFromHash();
+  </script>
+</body>
+</html>
