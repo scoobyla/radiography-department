@@ -61,6 +61,20 @@
       transform: rotateY(180deg);
     }
   </style>
+  <!-- Google Analytics 4: anonymous usage and engagement events -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-071VN99VCD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-071VN99VCD');
+    window.__cbtTrack = function(eventName, params = {}) {
+      if (typeof gtag === 'function') gtag('event', eventName, params);
+    };
+    window.addEventListener('load', function() {
+      window.__cbtTrack('module_open', { module: document.title });
+    });
+  </script>
 </head>
 <body class="min-h-screen flex flex-col items-center px-3.5 py-4 sm:py-6 selection:bg-teal-700 selection:text-white">
 
@@ -414,6 +428,7 @@
     function switchSection(newMode) {
       playTone(540, 0.05);
       mode = newMode;
+      window.__cbtTrack('study_mode_selected', { mode: newMode });
       showJump = false;
       isCardFlipped = false;
       render();
@@ -445,6 +460,10 @@
     function selectOption(optionIdx) {
       // Lock the question after its first answer, even when navigating back.
       if (userAnswers[currentIndex] !== undefined) return;
+      if (!window.__cbtAnalyticsAttemptStarted) {
+        window.__cbtAnalyticsAttemptStarted = true;
+        window.__cbtTrack('quiz_started', { module: document.title });
+      }
       userAnswers[currentIndex] = optionIdx;
       const isRight = optionIdx === activeQuestions[currentIndex].answer;
       playTone(isRight ? 680 : 280, 0.08, isRight ? "sine" : "triangle");
@@ -467,6 +486,7 @@
         playTone(520, 0.04);
         render();
       } else {
+        window.__cbtTrack('quiz_completed', { module: document.title });
         mode = "results";
         showJump = false;
         playTone(720, 0.12);
@@ -482,6 +502,7 @@
     }
 
     function restartQuiz(notify = true) {
+      window.__cbtAnalyticsAttemptStarted = false;
       activeQuestions = [...COURSES[currentSlug].questions];
       userAnswers = Array(activeQuestions.length).fill(null);
       currentIndex = 0;
@@ -497,6 +518,7 @@
     }
 
     function retryMissed() {
+      window.__cbtAnalyticsAttemptStarted = false;
       const missed = activeQuestions.filter((item, idx) => userAnswers[idx] !== item.answer);
       if (!missed.length) {
         showToast("No missed questions to retry!");
