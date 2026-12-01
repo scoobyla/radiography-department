@@ -611,6 +611,7 @@
     }
 
     function retryMissed() {
+      clearSavedQuiz();
       window.__cbtAnalyticsAttemptStarted = false;
       const missed = activeQuestions.filter((item, idx) => userAnswers[idx] !== item.answer);
       if (!missed.length) return;
