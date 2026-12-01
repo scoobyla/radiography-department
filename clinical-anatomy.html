@@ -431,6 +431,57 @@
       }
     }
 
+    // Save unfinished CBT attempts locally on this device/browser.
+    function savedQuizStorageKey(slug = currentSlug) {
+      return `radiography-cbt-save:${window.location.pathname}:${slug}`;
+    }
+
+    function saveQuiz() {
+      if (mode !== "quiz" || !activeQuestions.length) return;
+      const savedState = {
+        courseSlug: currentSlug,
+        questions: activeQuestions,
+        answers: userAnswers,
+        currentIndex,
+        savedAt: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(savedQuizStorageKey(), JSON.stringify(savedState));
+        showToast("Quiz saved! You can resume it when you return.");
+      } catch (error) {
+        showToast("Unable to save. Check your browser storage settings.");
+      }
+    }
+
+    function restoreSavedQuiz() {
+      try {
+        const raw = localStorage.getItem(savedQuizStorageKey());
+        if (!raw) return false;
+        const saved = JSON.parse(raw);
+        if (saved.courseSlug !== currentSlug || !Array.isArray(saved.questions) ||
+            !Array.isArray(saved.answers) || saved.questions.length !== saved.answers.length ||
+            !saved.questions.length || !saved.questions.every(q => q && Array.isArray(q.options))) {
+          localStorage.removeItem(savedQuizStorageKey());
+          return false;
+        }
+        activeQuestions = saved.questions;
+        userAnswers = saved.answers.map((answer, index) => Number.isInteger(answer) && answer >= 0 && answer < activeQuestions[index].options.length ? answer : null);
+        currentIndex = Math.min(Math.max(Number(saved.currentIndex) || 0, 0), activeQuestions.length - 1);
+        mode = "quiz";
+        showJump = false;
+        window.__cbtAnalyticsAttemptStarted = userAnswers.some(answer => answer !== null);
+        render();
+        showToast("Your unfinished quiz has been restored.");
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function clearSavedQuiz() {
+      try { localStorage.removeItem(savedQuizStorageKey()); } catch (error) {}
+    }
+
     function loadCourseFromHash() {
       const rawHash = window.location.hash || "";
       const slug = rawHash.replace(/^#\/?radiography-department\/?/, "").trim();
@@ -440,7 +491,7 @@
         window.history.replaceState(null, "", `#/radiography-department/${currentSlug}`);
       }
       updateRouteDisplay();
-      restartQuiz(true);
+      if (!restoreSavedQuiz()) restartQuiz(true);
     }
 
     function selectCourse(slug) {
@@ -519,6 +570,7 @@
         render();
       } else {
         window.__cbtTrack('quiz_completed', { module: document.title });
+        clearSavedQuiz();
         mode = "results";
         showJump = false;
         playTone(760, 0.12);
@@ -543,6 +595,7 @@
     }
 
     function restartQuiz(silent = false) {
+      clearSavedQuiz();
       window.__cbtAnalyticsAttemptStarted = false;
       activeQuestions = [...COURSES[currentSlug].questions];
       userAnswers = Array(activeQuestions.length).fill(null);
@@ -1090,9 +1143,10 @@
             <span class="inline-block bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-full uppercase">
               ${item.section}
             </span>
-            <span class="text-xs font-bold text-gray-400">
-              ${currentIndex + 1} / ${activeQuestions.length}
-            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-gray-400">${currentIndex + 1} / ${activeQuestions.length}</span>
+              <button type="button" onclick="saveQuiz()" class="rounded-full px-3 py-1.5 bg-teal-700 text-white text-[10px] font-extrabold uppercase tracking-wide hover:bg-teal-800 transition">Save quiz</button>
+            </div>
           </div>
 
           <h2 class="text-base sm:text-[17px] font-bold text-[#111315] leading-relaxed mb-5">
