@@ -997,7 +997,8 @@
               const ans = userAnswers[idx];
               const isCurrent = idx === currentIndex;
               let btnStyle = "bg-white text-gray-800 border-gray-200 hover:bg-gray-100";
-              if (ans !== null) {                btnStyle = ans === qItem.answer
+              if (ans !== null) {
+                btnStyle = ans === qItem.answer
                   ? "bg-teal-700 text-white border-teal-700"
                   : "bg-rose-600 text-white border-rose-600";
               }
