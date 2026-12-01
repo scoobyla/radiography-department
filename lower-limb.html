@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radiography Department CBT — Lower Limb Anatomy | © PANSHAK</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --ink: #111315;
+      --muted: #4b5563;
+      --border: #ccfbf1;
+      --soft: #f3f4f6;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf5;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(165deg, #ccfbf1 0%, #f0fdfa 45%, #ffffff 100%);
+    }
+
+    /* Subtle top accent bar matching reference card */
+    .card-top-accent {
+      background: linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #0f766e 100%);
+    }
+
+    /* Smooth transitions for interactive cards */
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+
+    /* 3D Flip Card Styling for Flashcards */
+    .flashcard-perspective {
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center px-3.5 py-4 sm:py-6 selection:bg-teal-700 selection:text-white">
+
+  <!-- Main Centered Mobile-First App Shell -->
+  <div class="w-full max-w-[480px] flex-1 flex flex-col">
+
+    <!-- Top Navigation Bar (Mode Tabs + Sound, Home, Directory) -->
+    <header class="flex flex-col gap-2.5 mb-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Route Pill Indicator showing radiography-department structure -->
+        <span id="routeBadge" class="inline-flex items-center px-3 py-1.5 rounded-full bg-white/90 border border-teal-200 text-[11px] font-semibold text-teal-900 shadow-2xs truncate max-w-[205px]">
+          /radiography-department
+        </span>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <!-- Sound Toggle Button -->
+          <button id="soundBtn" type="button" onclick="toggleSound()" aria-label="Toggle Sound" title="Toggle Sound Effects"
+            class="w-10 h-10 rounded-full bg-[#111315] text-white flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition">
+            <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            <svg id="soundIconOff" class="w-4 h-4 hidden text-gray-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+            </svg>
+          </button>
+
+          <!-- Home / Reset Button -->
+          <button type="button" onclick="restartQuiz()" aria-label="Restart Challenge" title="Restart CBT"
+            class="w-10 h-10 rounded-full bg-[#111315] text-white flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+          </button>
+
+          <!-- Directory Button -->
+          <button type="button" onclick="toggleDirectory()"
+            class="h-10 pl-2 pr-4 rounded-full bg-[#111315] text-white text-sm font-bold inline-flex items-center gap-2 shadow-sm hover:opacity-90 active:scale-95 transition">
+            <span class="w-7 h-7 rounded-full bg-white text-[#111315] flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+            </span>
+            <span>Directory</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Mode Switcher Bar: CBT Test | Flashcards | Summary -->
+      <nav aria-label="Study Modes" class="grid grid-cols-3 gap-1.5 bg-white/90 p-1.5 rounded-full border border-teal-200/80 shadow-2xs">
+        <button id="tabQuiz" type="button" onclick="switchSection('quiz')"
+          class="py-2 px-3 rounded-full text-xs font-bold tracking-wide transition">
+          📝 CBT Test
+        </button>
+        <button id="tabFlashcards" type="button" onclick="switchSection('flashcards')"
+          class="py-2 px-3 rounded-full text-xs font-bold tracking-wide transition">
+          🗂️ Flashcards
+        </button>
+        <button id="tabSummary" type="button" onclick="switchSection('summary')"
+          class="py-2 px-3 rounded-full text-xs font-bold tracking-wide transition">
+          📖 Summary
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Interactive Card Container -->
+    <main id="view" class="bg-white border border-teal-100 rounded-[26px] shadow-[0_14px_34px_rgba(15,118,110,0.08)] overflow-hidden relative">
+      <!-- Dynamic view rendered via JavaScript -->
+    </main>
+
+    <!-- Persistent Bottom Copyright Footer -->
+    <footer class="mt-7 text-center text-teal-950/70 text-xs px-2">
+      <p class="font-medium">Developed specifically for practice in Radiography Department.</p>
+      <div class="inline-flex items-center justify-center mt-2.5 bg-[#111315] text-white text-[11px] font-bold tracking-[0.16em] px-4 py-1.5 rounded-full shadow-xs">
+        © PANSHAK
+      </div>
+    </footer>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Message Box (Replaces alert()) -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastText" class="bg-[#111315] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1B. EDITABLE FLASHCARDS & COURSE SUMMARIES (LOWER LIMB ANATOMY)
+    // =========================================================================
+    const CUSTOM_FLASHCARDS = [
+      { topic: "QUICK MNEMONIC • FEMORAL TRIANGLE", front: "What are the boundaries and lateral-to-medial contents (NAVEL) of the femoral triangle?", back: "Boundaries: Superior = Inguinal ligament, Lateral = Sartorius, Medial = Adductor longus. Contents (lateral → medial): Femoral Nerve, Artery, Vein, Empty space, Lymphatics. (Note: Femoral nerve is OUTSIDE the femoral sheath)." },
+      { topic: "QUICK MNEMONIC • TARSAL TUNNEL", front: "What structures pass posterior to the medial malleolus inside the tarsal tunnel?", back: "Tom, Dick, ANd Harry: Tibialis posterior tendon, flexor Digitorum longus tendon, posterior tibial Artery & Tibial Nerve, flexor Hallucis longus tendon. (Tibialis anterior is NOT in the tunnel)." },
+      { topic: "QUICK MNEMONIC • LOWER LIMB NERVE INJURIES", front: "What deficits result from injury to: (1) Superior gluteal nerve, (2) Common fibular nerve at fibular neck?", back: "(1) Superior gluteal nerve → Gluteus medius/minimus weakness → Trendelenburg gait. (2) Common fibular nerve → Loss of dorsiflexion & eversion → Foot drop." },
+      { topic: "QUICK MNEMONIC • POPLITEAL FOSSA", front: "What is the order of neurovascular structures in the popliteal fossa from superficial to deep?", back: "Superficial → Deep: Tibial Nerve (most superficial), Popliteal Vein (middle), Popliteal Artery (deepest against the joint capsule)." }
+    ];
+
+    const COURSE_SUMMARIES = [
+      {
+        section: "1. OSTEOLOGY & JOINTS OF LOWER LIMB",
+        points: [
+          "Pelvic & Femur: Hip bone is formed by fusion of ilium, ischium, and pubis (anterior) at the acetabulum. Femoral head articulates with the acetabulum; greater trochanter receives gluteus medius/minimus; linea aspera runs along the posterior femoral shaft.",
+          "Leg, Ankle & Foot: Tibial tuberosity is on the proximal anterior tibia; fibula forms the lateral malleolus. The talus articulates directly with the distal tibia and fibula at the ankle (talocrural) joint. Calcaneus is the largest tarsal bone and bears the sustentaculum tali; navicular helps form the medial longitudinal arch (collapse → pes planus). Patella is a sesamoid bone.",
+          "Joints & Ligaments: Hip is a ball-and-socket synovial joint reinforced by the strong iliofemoral ligament. Knee is a modified hinge joint: ACL prevents anterior tibial displacement, PCL prevents posterior tibial displacement, and the medial meniscus is more commonly torn due to attachment to the MCL. Ankle is supported medially by the deltoid ligament and laterally by the anterior talofibular ligament (most commonly sprained)."
+        ]
+      },
+      {
+        section: "2. MUSCLES OF LOWER LIMB",
+        points: [
+          "Gluteal & Thigh Compartments: Gluteus maximus is the chief hip extensor; gluteus medius abducts the hip and prevents pelvic drop (weakness → Trendelenburg sign). Sartorius is the longest muscle in the body and forms the lateral border of the femoral triangle.",
+          "Anterior, Medial & Posterior Thigh: Quadriceps femoris (rectus femoris, vastus lateralis/medialis/intermedius) extends the knee; adductor longus lies in the medial compartment; hamstrings extend the hip and flex the knee, with biceps femoris inserting onto the head of the fibula.",
+          "Leg & Foot Muscles: Tibialis anterior is the chief ankle dorsiflexor; gastrocnemius and soleus form the calcaneal (Achilles) tendon; fibularis longus everts the foot; flexor hallucis longus lies in the deep posterior leg; popliteus laterally rotates the femur to unlock the extended knee. Abductor hallucis abducts the great toe; foot lumbricals flex MTP and extend IP joints."
+        ]
+      },
+      {
+        section: "3. NERVES OF LOWER LIMB",
+        points: [
+          "Lumbar & Sacral Plexus Branches: Femoral nerve (L2–L4) supplies the anterior thigh and gives the saphenous nerve (cutaneous to medial leg/foot). Obturator nerve (L2–L4) supplies the medial adductor thigh compartment.",
+          "Gluteal & Sciatic Nerves: Superior gluteal nerve supplies gluteus medius and minimus; inferior gluteal nerve supplies gluteus maximus. Sciatic nerve (L4–S3) divides into the tibial nerve and common fibular nerve.",
+          "Leg & Ankle Nerves: Common fibular nerve winds around the fibular neck (injury → foot drop) and splits into superficial fibular (foot eversion) and deep fibular (anterior compartment, e.g., tibialis anterior). Tibial nerve passes posterior to the medial malleolus in the tarsal tunnel."
+        ]
+      },
+      {
+        section: "4. VASCULATURE, REGIONS & CLINICAL CORRELATIONS",
+        points: [
+          "Arterial Supply: External iliac artery continues beneath the inguinal ligament as the femoral artery, gives off the profunda femoris (deep artery of the thigh) and medial circumflex femoral artery (main supply to adult femoral head/neck), and passes through the adductor hiatus to become the popliteal artery. Anterior tibial artery descends the anterior leg and continues as the dorsalis pedis artery.",
+          "Venous & Lymphatic Drainage: Great saphenous vein ascends medially to drain into the femoral vein; small saphenous vein ascends posteriorly to drain into the popliteal vein. Deep inguinal lymph nodes receive lymph from deep lower limb structures.",
+          "High-Yield Clinical Pearls: Fibular neck fracture → Common fibular nerve injury (foot drop). Inversion ankle sprain → Anterior talofibular ligament tear. Superior gluteal nerve injury → Trendelenburg gait. Medial longitudinal arch collapse → Pes planus."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 1C. COMPLETE 70-QUESTION LOWER LIMB ANATOMY BANK
+    // =========================================================================
+    const ALL_LOWER_LIMB_QUESTIONS = [
+      { section: "OSTEOLOGY & JOINTS", q: "1. Which of the following bones forms the anterior part of the hip bone?", options: ["Ischium", "Ilium", "Pubis", "Sacrum"], answer: 2, explanation: "The hip (coxal) bone consists of three fused parts: the superior ilium, the posteroinferior ischium, and the anterior pubis." },
+      { section: "OSTEOLOGY & JOINTS", q: "2. The acetabulum is formed by the fusion of which three bones?", options: ["Ilium, ischium and pubis", "Ilium, sacrum and pubis", "Ischium, sacrum and femur", "Pubis, femur and ilium"], answer: 0, explanation: "The ilium, ischium, and pubis meet at the triradiate cartilage to form the cup-shaped acetabulum on the lateral pelvis." },
+      { section: "OSTEOLOGY & JOINTS", q: "3. Which of the following structures is found on the superior aspect of the femur?", options: ["Medial condyle", "Lateral epicondyle", "Intercondylar fossa", "Head of femur"], answer: 3, explanation: "The head of the femur projects superomedially at the proximal (superior) end of the femur to articulate with the acetabulum." },
+      { section: "OSTEOLOGY & JOINTS", q: "4. The linea aspera is located on which part of the femur?", options: ["Anterior surface", "Posterior surface", "Medial surface", "Lateral surface"], answer: 1, explanation: "The linea aspera is a prominent longitudinal ridge along the posterior surface of the femoral shaft serving as a major muscle attachment site." },
+      { section: "OSTEOLOGY & JOINTS", q: "5. Which of the following structures is located on the proximal end of the tibia?", options: ["Lateral malleolus", "Medial malleolus", "Tibial tuberosity", "Head of fibula"], answer: 2, explanation: "The tibial tuberosity lies on the anterior aspect of the proximal tibia and receives the insertion of the patellar ligament." },
+      { section: "OSTEOLOGY & JOINTS", q: "6. The lateral malleolus is formed by which bone?", options: ["Fibula", "Tibia", "Talus", "Calcaneus"], answer: 0, explanation: "The distal expansion of the fibula forms the lateral malleolus, whereas the tibia forms the medial malleolus." },
+      { section: "OSTEOLOGY & JOINTS", q: "7. Which tarsal bone articulates directly with the tibia and fibula?", options: ["Calcaneus", "Navicular", "Cuboid", "Talus"], answer: 3, explanation: "The trochlea of the talus articulates with the mortise formed by the distal tibia and fibula at the ankle joint." },
+      { section: "OSTEOLOGY & JOINTS", q: "8. The largest tarsal bone is the:", options: ["Talus", "Calcaneus", "Navicular", "Cuboid"], answer: 1, explanation: "The calcaneus (heel bone) is the largest and strongest bone of the foot, transmitting body weight to the ground." },
+      { section: "OSTEOLOGY & JOINTS", q: "9. Which of the following bones forms the medial longitudinal arch of the foot?", options: ["Cuboid", "Calcaneus", "Navicular", "Fifth metatarsal"], answer: 2, explanation: "The navicular bone is a key component (keystone region) of the medial longitudinal arch along with the calcaneus, talus, cuneiforms, and medial three metatarsals." },
+      { section: "OSTEOLOGY & JOINTS", q: "10. The patella is classified as which type of bone?", options: ["Flat bone", "Sesamoid bone", "Irregular bone", "Pneumatic bone"], answer: 1, explanation: "The patella is the largest sesamoid bone in the human body, embedded within the quadriceps femoris tendon." },
+      { section: "OSTEOLOGY & JOINTS", q: "11. The greater trochanter of the femur serves as an attachment site for which muscle?", options: ["Iliopsoas", "Sartorius", "Rectus femoris", "Gluteus medius"], answer: 3, explanation: "Gluteus medius (along with gluteus minimus and piriformis) inserts onto the greater trochanter; iliopsoas inserts onto the lesser trochanter." },
+      { section: "OSTEOLOGY & JOINTS", q: "12. The sustentaculum tali is a projection of which bone?", options: ["Calcaneus", "Talus", "Navicular", "Cuboid"], answer: 0, explanation: "The sustentaculum tali is a shelf-like medial projection of the calcaneus that supports the head of the talus." },
+      { section: "OSTEOLOGY & JOINTS", q: "13. The hip joint is classified as a:", options: ["Hinge synovial joint", "Pivot synovial joint", "Ball-and-socket synovial joint", "Saddle synovial joint"], answer: 2, explanation: "The hip (acetabulofemoral) joint is a multiaxial ball-and-socket synovial joint allowing flexion, extension, abduction, adduction, rotation, and circumduction." },
+      { section: "OSTEOLOGY & JOINTS", q: "14. Which ligament is the strongest ligament of the hip joint?", options: ["Pubofemoral ligament", "Iliofemoral ligament", "Ischiofemoral ligament", "Ligament of head of femur"], answer: 1, explanation: "The inverted Y-shaped iliofemoral ligament (ligament of Bigelow) is the strongest ligament in the body and prevents hyperextension of the hip." },
+      { section: "OSTEOLOGY & JOINTS", q: "15. The knee joint is primarily classified as a:", options: ["Pivot joint", "Saddle joint", "Plane joint", "Modified hinge synovial joint"], answer: 3, explanation: "The knee joint is a modified hinge synovial joint permitting primarily flexion and extension with slight rotation when flexed." },
+      { section: "OSTEOLOGY & JOINTS", q: "16. Which ligament prevents anterior displacement of the tibia on the femur?", options: ["Anterior cruciate ligament", "Posterior cruciate ligament", "Medial collateral ligament", "Lateral collateral ligament"], answer: 0, explanation: "The anterior cruciate ligament (ACL) prevents anterior sliding of the tibia relative to the femur and limits hyperextension." },
+      { section: "OSTEOLOGY & JOINTS", q: "17. The posterior cruciate ligament prevents:", options: ["Hyperextension of the knee only", "Medial rotation of the femur", "Posterior displacement of the tibia", "Lateral displacement of the patella"], answer: 2, explanation: "The posterior cruciate ligament (PCL) prevents posterior displacement of the tibia on the femur, especially when the knee is flexed." },
+      { section: "OSTEOLOGY & JOINTS", q: "18. Which meniscus of the knee is more commonly injured?", options: ["Lateral meniscus", "Medial meniscus", "Both are equally mobile", "Neither meniscus"], answer: 1, explanation: "The medial meniscus is less mobile because it is firmly attached to the tibial (medial) collateral ligament, making it far more prone to tearing." },
+      { section: "OSTEOLOGY & JOINTS", q: "19. The ankle joint is formed by the articulation of the talus with the:", options: ["Calcaneus and navicular", "Fibula and calcaneus", "Tibia and calcaneus", "Tibia and fibula"], answer: 3, explanation: "The talocrural (ankle) joint is a hinge joint formed between the distal ends of the tibia and fibula and the superior trochlea of the talus." },
+      { section: "OSTEOLOGY & JOINTS", q: "20. Which ligament supports the medial side of the ankle joint?", options: ["Deltoid ligament", "Anterior talofibular ligament", "Calcaneofibular ligament", "Posterior talofibular ligament"], answer: 0, explanation: "The strong medial collateral (deltoid) ligament reinforces the medial aspect of the ankle and resists excessive eversion." },
+
+      { section: "MUSCLES OF LOWER LIMB", q: "21. Which muscle is the chief extensor of the hip joint?", options: ["Iliacus", "Psoas major", "Gluteus maximus", "Sartorius"], answer: 2, explanation: "Gluteus maximus is the largest and most powerful extensor of the thigh at the hip joint, especially during rising from sitting or climbing stairs." },
+      { section: "MUSCLES OF LOWER LIMB", q: "22. Which muscle is primarily responsible for abduction of the hip joint?", options: ["Adductor magnus", "Gluteus medius", "Gracilis", "Pectineus"], answer: 1, explanation: "Gluteus medius (assisted by gluteus minimus) abducts the thigh and stabilizes the pelvis during single-leg stance." },
+      { section: "MUSCLES OF LOWER LIMB", q: "23. The Trendelenburg sign is associated with weakness of which muscle?", options: ["Gluteus maximus", "Piriformis", "Obturator internus", "Gluteus medius"], answer: 3, explanation: "Weakness of gluteus medius (or superior gluteal nerve injury) causes the pelvis to drop on the contralateral unsupported side during stance (positive Trendelenburg sign)." },
+      { section: "MUSCLES OF LOWER LIMB", q: "24. Which muscle is the longest muscle in the human body?", options: ["Sartorius", "Gracilis", "Rectus femoris", "Semitendinosus"], answer: 0, explanation: "The strap-like sartorius muscle runs obliquely across the anterior thigh from the ASIS to the medial proximal tibia (pes anserinus)." },
+      { section: "MUSCLES OF LOWER LIMB", q: "25. Which of the following muscles belongs to the anterior compartment of the thigh?", options: ["Biceps femoris", "Semimembranosus", "Rectus femoris", "Adductor longus"], answer: 2, explanation: "Rectus femoris is one of the four quadriceps femoris muscles occupying the anterior compartment of the thigh." },
+      { section: "MUSCLES OF LOWER LIMB", q: "26. The quadriceps femoris muscle group is primarily responsible for:", options: ["Flexion of the knee", "Extension of the knee", "Adduction of the hip", "Plantar flexion of the ankle"], answer: 1, explanation: "All four heads of the quadriceps femoris converge on the patellar ligament to extend the leg at the knee joint." },
+      { section: "MUSCLES OF LOWER LIMB", q: "27. Which muscle is NOT part of the quadriceps femoris group?", options: ["Vastus medialis", "Vastus lateralis", "Rectus femoris", "Sartorius"], answer: 3, explanation: "Quadriceps femoris comprises rectus femoris, vastus lateralis, vastus medialis, and vastus intermedius—not sartorius." },
+      { section: "MUSCLES OF LOWER LIMB", q: "28. Which muscle forms the lateral boundary of the femoral triangle?", options: ["Sartorius", "Adductor longus", "Inguinal ligament", "Pectineus"], answer: 0, explanation: "The femoral triangle is bounded superiorly by the inguinal ligament, laterally by sartorius, and medially by adductor longus." },
+      { section: "MUSCLES OF LOWER LIMB", q: "29. Which of the following muscles is located in the medial compartment of the thigh?", options: ["Biceps femoris", "Vastus intermedius", "Adductor longus", "Gluteus maximus"], answer: 2, explanation: "Adductor longus lies in the medial (adductor) compartment of the thigh and is innervated by the obturator nerve." },
+      { section: "MUSCLES OF LOWER LIMB", q: "30. The hamstring muscles are primarily responsible for:", options: ["Knee extension and hip flexion", "Knee flexion and hip extension", "Hip abduction and knee extension", "Ankle dorsiflexion"], answer: 1, explanation: "The hamstrings (biceps femoris, semitendinosus, semimembranosus) cross both hip and knee posteriorly to extend the hip and flex the knee." },
+      { section: "MUSCLES OF LOWER LIMB", q: "31. Which hamstring muscle inserts into the head of the fibula?", options: ["Semitendinosus", "Semimembranosus", "Gracilis", "Biceps femoris"], answer: 3, explanation: "Biceps femoris forms the superolateral boundary of the popliteal fossa and inserts onto the head of the fibula." },
+      { section: "MUSCLES OF LOWER LIMB", q: "32. Which muscle is the chief dorsiflexor of the ankle joint?", options: ["Tibialis anterior", "Gastrocnemius", "Soleus", "Tibialis posterior"], answer: 0, explanation: "Tibialis anterior is the strongest dorsiflexor of the ankle and also inverts the foot." },
+      { section: "MUSCLES OF LOWER LIMB", q: "33. Which muscle forms the calcaneal (Achilles) tendon together with the soleus?", options: ["Tibialis anterior", "Fibularis longus", "Gastrocnemius", "Extensor hallucis longus"], answer: 2, explanation: "Gastrocnemius and soleus (the triceps surae) unite distally to form the calcaneal (Achilles) tendon inserting onto the calcaneus." },
+      { section: "MUSCLES OF LOWER LIMB", q: "34. Which muscle is responsible for eversion of the foot?", options: ["Tibialis posterior", "Fibularis longus", "Tibialis anterior", "Flexor hallucis longus"], answer: 1, explanation: "Fibularis (peroneus) longus and brevis in the lateral compartment of the leg evert the foot." },
+      { section: "MUSCLES OF LOWER LIMB", q: "35. Which muscle is located in the deep posterior compartment of the leg?", options: ["Gastrocnemius", "Soleus", "Fibularis brevis", "Flexor hallucis longus"], answer: 3, explanation: "The deep posterior compartment contains popliteus, flexor hallucis longus, flexor digitorum longus, and tibialis posterior." },
+      { section: "MUSCLES OF LOWER LIMB", q: "36. The popliteus muscle helps to initiate knee flexion by:", options: ["Unlocking the knee joint", "Locking the knee joint", "Extending the knee", "Abducting the leg"], answer: 0, explanation: "Popliteus laterally rotates the femur on the fixed tibia to 'unlock' the fully extended knee and initiate flexion." },
+      { section: "MUSCLES OF LOWER LIMB", q: "37. Which intrinsic muscle of the foot abducts the great toe?", options: ["Flexor hallucis brevis", "Adductor hallucis", "Abductor hallucis", "Lumbrical"], answer: 2, explanation: "Abductor hallucis lies in the first (superficial) plantar layer along the medial border of the foot and abducts the great toe." },
+      { section: "MUSCLES OF LOWER LIMB", q: "38. The lumbrical muscles of the foot primarily:", options: ["Extend the metatarsophalangeal joints", "Flex the metatarsophalangeal joints and extend the interphalangeal joints", "Extend both metatarsophalangeal and interphalangeal joints", "Flex both metatarsophalangeal and interphalangeal joints"], answer: 1, explanation: "Like the hand lumbricals, foot lumbricals flex the MTP joints while extending the PIP and DIP joints." },
+
+      { section: "NERVES OF LOWER LIMB", q: "39. The femoral nerve arises from which spinal nerve roots?", options: ["L1–L3", "L2–L4", "L4–S1", "S1–S3"], answer: 1, explanation: "The femoral nerve arises from the posterior divisions of the anterior rami of spinal nerves L2, L3, and L4." },
+      { section: "NERVES OF LOWER LIMB", q: "40. The femoral nerve supplies muscles in which compartment of the thigh?", options: ["Anterior compartment", "Posterior compartment", "Medial compartment", "Gluteal compartment"], answer: 0, explanation: "The femoral nerve innervates the anterior thigh muscles (quadriceps femoris, sartorius, iliacus, pectineus)." },
+      { section: "NERVES OF LOWER LIMB", q: "41. Which nerve supplies most of the muscles in the medial compartment of the thigh?", options: ["Femoral nerve", "Sciatic nerve", "Obturator nerve", "Superior gluteal nerve"], answer: 2, explanation: "The obturator nerve (L2–L4) passes through the obturator canal to supply the adductor muscles of the medial thigh." },
+      { section: "NERVES OF LOWER LIMB", q: "42. The sciatic nerve is formed from which spinal nerve roots?", options: ["L1–L4", "L2–L5", "L3–S2", "L4–S3"], answer: 3, explanation: "The sciatic nerve is the largest nerve in the body, arising from the sacral plexus (L4, L5, S1, S2, S3)." },
+      { section: "NERVES OF LOWER LIMB", q: "43. The sciatic nerve usually divides into which two terminal branches?", options: ["Femoral and obturator nerves", "Tibial and common fibular nerves", "Superior and inferior gluteal nerves", "Saphenous and sural nerves"], answer: 1, explanation: "The sciatic nerve typically divides at the apex of the popliteal fossa into the tibial nerve and the common fibular (peroneal) nerve." },
+      { section: "NERVES OF LOWER LIMB", q: "44. Which nerve supplies the gluteus medius and gluteus minimus muscles?", options: ["Superior gluteal nerve", "Inferior gluteal nerve", "Sciatic nerve", "Pudendal nerve"], answer: 0, explanation: "The superior gluteal nerve (L4–S1) innervates gluteus medius, gluteus minimus, and tensor fasciae latae." },
+      { section: "NERVES OF LOWER LIMB", q: "45. The gluteus maximus is supplied by the:", options: ["Superior gluteal nerve", "Femoral nerve", "Inferior gluteal nerve", "Obturator nerve"], answer: 2, explanation: "The inferior gluteal nerve (L5–S2) exits below piriformis to supply gluteus maximus." },
+      { section: "NERVES OF LOWER LIMB", q: "46. Injury to the common fibular nerve at the neck of the fibula may cause:", options: ["Loss of plantar flexion", "Foot drop", "Loss of knee extension", "Loss of hip adduction"], answer: 1, explanation: "Common fibular nerve injury paralyzes the anterior and lateral leg compartments, leading to loss of dorsiflexion and eversion (foot drop)." },
+      { section: "NERVES OF LOWER LIMB", q: "47. The deep fibular nerve supplies which muscle?", options: ["Gastrocnemius", "Soleus", "Tibialis posterior", "Tibialis anterior"], answer: 3, explanation: "The deep fibular (peroneal) nerve supplies all muscles of the anterior compartment of the leg, including tibialis anterior." },
+      { section: "NERVES OF LOWER LIMB", q: "48. The superficial fibular nerve primarily supplies muscles responsible for:", options: ["Eversion of the foot", "Inversion of the foot", "Plantar flexion of the toes", "Extension of the knee"], answer: 0, explanation: "The superficial fibular nerve innervates fibularis longus and brevis in the lateral leg compartment, which evert the foot." },
+      { section: "NERVES OF LOWER LIMB", q: "49. Which nerve provides cutaneous sensation to the medial side of the leg and foot?", options: ["Sural nerve", "Superficial fibular nerve", "Saphenous nerve", "Deep fibular nerve"], answer: 2, explanation: "The saphenous nerve is the longest cutaneous branch of the femoral nerve and supplies skin along the medial leg and medial border of the foot." },
+      { section: "NERVES OF LOWER LIMB", q: "50. The tibial nerve passes posterior to which anatomical structure at the ankle?", options: ["Lateral malleolus", "Medial malleolus", "Head of fibula", "Base of fifth metatarsal"], answer: 1, explanation: "The tibial nerve courses posterior to the medial malleolus beneath the flexor retinaculum inside the tarsal tunnel." },
+
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "51. The femoral artery is the continuation of which artery?", options: ["Internal iliac artery", "Inferior gluteal artery", "External iliac artery", "Common iliac artery"], answer: 2, explanation: "Once the external iliac artery passes deep to the inguinal ligament, it becomes the femoral artery." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "52. The femoral artery becomes the popliteal artery after passing through the:", options: ["Femoral canal", "Adductor hiatus", "Obturator canal", "Greater sciatic foramen"], answer: 1, explanation: "The femoral artery passes through the adductor hiatus in the adductor magnus tendon to enter the popliteal fossa as the popliteal artery." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "53. Which artery is the main blood supply to the head and neck of the femur in adults?", options: ["Medial circumflex femoral artery", "Superior gluteal artery", "Inferior epigastric artery", "Obturator artery"], answer: 0, explanation: "Retinacular branches of the medial circumflex femoral artery provide the chief blood supply to the adult femoral head and neck." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "54. The profunda femoris artery is also known as the:", options: ["Anterior tibial artery", "Popliteal artery", "Medial plantar artery", "Deep artery of the thigh"], answer: 3, explanation: "Profunda femoris (deep artery of the thigh) is the largest branch of the femoral artery and supplies the deep thigh musculature." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "55. Which artery passes through the anterior compartment of the leg?", options: ["Posterior tibial artery", "Fibular artery", "Anterior tibial artery", "Medial plantar artery"], answer: 2, explanation: "The anterior tibial artery pierces the interosseous membrane to descend in the anterior compartment of the leg." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "56. The dorsalis pedis artery is the continuation of the:", options: ["Posterior tibial artery", "Anterior tibial artery", "Fibular artery", "Popliteal artery"], answer: 1, explanation: "As the anterior tibial artery crosses the ankle joint onto the dorsum of the foot, it continues as the dorsalis pedis artery." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "57. The great saphenous vein drains into the:", options: ["Femoral vein", "Popliteal vein", "External iliac vein", "Small saphenous vein"], answer: 0, explanation: "The great saphenous vein ascends along the medial lower limb and passes through the saphenous opening to empty into the femoral vein." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "58. The small saphenous vein usually drains into the:", options: ["Femoral vein", "Great saphenous vein", "Anterior tibial vein", "Popliteal vein"], answer: 3, explanation: "The small saphenous vein ascends along the posterior calf and pierces the deep fascia to drain into the popliteal vein." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "59. The deep inguinal lymph nodes primarily receive lymph from the:", options: ["Superficial skin of the abdominal wall only", "Deep structures of the lower limb", "Upper limb", "Thoracic wall"], answer: 1, explanation: "Deep inguinal lymph nodes lie medial to the femoral vein and receive lymph from deep lower limb structures and superficial inguinal nodes." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "60. Which of the following structures forms the superior boundary of the femoral triangle?", options: ["Inguinal ligament", "Sartorius", "Adductor longus", "Pectineus"], answer: 0, explanation: "The inguinal ligament forms the base (superior boundary) of the femoral triangle." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "61. Which of the following structures is found within the femoral sheath?", options: ["Femoral nerve", "Sartorius muscle", "Femoral artery", "Great saphenous vein"], answer: 2, explanation: "The femoral sheath encloses the femoral artery, femoral vein, and femoral canal (lymphatics), while the femoral nerve lies outside laterally." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "62. The arrangement of structures in the femoral triangle from lateral to medial is:", options: ["Vein, artery, nerve, lymphatics", "Nerve, artery, vein, lymphatics", "Artery, nerve, vein, lymphatics", "Lymphatics, vein, artery, nerve"], answer: 1, explanation: "From lateral to medial, the contents follow the mnemonic NAVEL: Femoral Nerve, Artery, Vein, Empty space, Lymphatics." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "63. The popliteal fossa is located:", options: ["Anterior to the knee joint", "Medial to the ankle joint", "Lateral to the hip joint", "Posterior to the knee joint"], answer: 3, explanation: "The popliteal fossa is a diamond-shaped depression located posterior to the knee joint." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "64. Which of the following structures is most superficial in the popliteal fossa?", options: ["Tibial nerve", "Popliteal vein", "Popliteal artery", "Femoral condyle"], answer: 0, explanation: "From superficial to deep in the popliteal fossa: tibial nerve is most superficial, popliteal vein is intermediate, and popliteal artery is deepest." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "65. The tarsal tunnel is located posterior to the:", options: ["Lateral malleolus", "Medial malleolus", "Head of fibula", "Tibial tuberosity"], answer: 1, explanation: "The tarsal tunnel lies posteromedial to the ankle, bounded anteriorly by the medial malleolus and covered by the flexor retinaculum." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "66. Which structure is NOT contained within the tarsal tunnel?", options: ["Tibialis posterior tendon", "Flexor digitorum longus tendon", "Tibialis anterior tendon", "Tibial nerve"], answer: 2, explanation: "Tibialis anterior passes anterior to the ankle joint under the extensor retinaculum, not through the posterior tarsal tunnel." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "67. A fracture of the neck of the fibula is most likely to damage which nerve?", options: ["Common fibular nerve", "Tibial nerve", "Femoral nerve", "Obturator nerve"], answer: 0, explanation: "The common fibular nerve wraps directly around the neck of the fibula, making it highly vulnerable in fibular neck fractures." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "68. The most common ligament injured in an inversion injury of the ankle is the:", options: ["Deltoid ligament", "Posterior talofibular ligament", "Spring ligament", "Anterior talofibular ligament"], answer: 3, explanation: "The anterior talofibular ligament (ATFL) is the weakest lateral ankle ligament and is the first torn during forced plantarflexion-inversion sprains." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "69. A patient with an injury to the superior gluteal nerve may present with:", options: ["Foot drop", "Trendelenburg gait", "Loss of knee extension", "Loss of plantar flexion"], answer: 1, explanation: "Superior gluteal nerve palsy weakens gluteus medius and minimus, causing pelvic tilt during single-limb stance (Trendelenburg gait)." },
+      { section: "VASCULATURE, REGIONS & CLINICAL", q: "70. Which of the following conditions is associated with collapse of the medial longitudinal arch of the foot?", options: ["Pes cavus", "Hallux valgus", "Pes planus", "Talipes equinovarus"], answer: 2, explanation: "Pes planus (flatfoot) results from flattening or collapse of the medial longitudinal arch of the foot." }
+    ];
+
+    const COURSES = {
+      "lower-limb-full": {
+        code: "LOWER LIMB ANATOMY",
+        title: "Complete Lower Limb Practice Bank (70 Questions)",
+        questions: ALL_LOWER_LIMB_QUESTIONS
+      },
+      "lower-limb-part-1": {
+        code: "LOWER LIMB • PART 1",
+        title: "Osteology, Joints & Muscles (Q1–Q38)",
+        questions: ALL_LOWER_LIMB_QUESTIONS.slice(0, 38)
+      },
+      "lower-limb-part-2": {
+        code: "LOWER LIMB • PART 2",
+        title: "Nerves, Vessels, Regions & Clinical (Q39–Q70)",
+        questions: ALL_LOWER_LIMB_QUESTIONS.slice(38)
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LIGHTWEIGHT WEB AUDIO CLICK FEEDBACK
+    // =========================================================================
+    let currentSlug = "lower-limb-full";
+    let activeQuestions = [...COURSES[currentSlug].questions];
+    let userAnswers = Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let mode = "quiz"; // "quiz" | "results" | "review" | "flashcards" | "summary"
+    let showDirectory = false;
+    let showJump = false;
+    let soundEnabled = true;
+    let flashcardIndex = 0;
+    let flashcardFlipped = false;
+    let selectedSummaryFilter = "ALL";
+    let audioCtx = null;
+
+    function playTone(freq = 520, duration = 0.055) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const text = document.getElementById("toastText");
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove("opacity-0");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add("opacity-0"), 2000);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const onIcon = document.getElementById("soundIconOn");
+      const offIcon = document.getElementById("soundIconOff");
+      if (onIcon && offIcon) {
+        onIcon.classList.toggle("hidden", !soundEnabled);
+        offIcon.classList.toggle("hidden", soundEnabled);
+      }
+      if (soundEnabled) playTone(660, 0.07);
+      showToast(soundEnabled ? "Sound effects enabled" : "Sound effects muted");
+    }
+
+    // =========================================================================
+    // 3. HASH ROUTING (/radiography-department/<course-slug>)
+    // =========================================================================
+    function updateRouteDisplay() {
+      const badge = document.getElementById("routeBadge");
+      if (badge) {
+        badge.textContent = `/radiography-department/${currentSlug}`;
+      }
+    }
+
+    function loadCourseFromHash() {
+      const rawHash = window.location.hash || "";
+      const slug = rawHash.replace(/^#\/?radiography-department\/?/, "").trim();
+      if (COURSES[slug]) {
+        currentSlug = slug;
+      } else {
+        window.history.replaceState(null, "", `#/radiography-department/${currentSlug}`);
+      }
+      updateRouteDisplay();
+      restartQuiz(true);
+    }
+
+    function selectCourse(slug) {
+      if (!COURSES[slug]) return;
+      currentSlug = slug;
+      window.location.hash = `#/radiography-department/${slug}`;
+      updateRouteDisplay();
+      showDirectory = false;
+      flashcardIndex = 0;
+      flashcardFlipped = false;
+      restartQuiz(true);
+      playTone(620, 0.06);
+      showToast(`Loaded ${COURSES[slug].code}`);
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION, QUIZ, FLASHCARD & SUMMARY CONTROLS
+    // =========================================================================
+    function switchSection(targetMode) {
+      mode = targetMode;
+      showDirectory = false;
+      showJump = false;
+      playTone(540, 0.05);
+      render();
+    }
+
+    function updateNavTabs() {
+      const tabs = [
+        { id: "tabQuiz", active: mode === "quiz" || mode === "results" || mode === "review" },
+        { id: "tabFlashcards", active: mode === "flashcards" },
+        { id: "tabSummary", active: mode === "summary" }
+      ];
+      tabs.forEach(t => {
+        const el = document.getElementById(t.id);
+        if (!el) return;
+        if (t.active) {
+          el.className = "py-2 px-3 rounded-full text-xs font-bold tracking-wide transition bg-teal-700 text-white shadow-2xs";
+        } else {
+          el.className = "py-2 px-3 rounded-full text-xs font-bold tracking-wide transition text-teal-950 hover:bg-teal-50";
+        }
+      });
+    }
+
+    function toggleDirectory() {
+      showDirectory = !showDirectory;
+      showJump = false;
+      playTone(540, 0.05);
+      render();
+    }
+
+    function toggleJump() {
+      showJump = !showJump;
+      playTone(500, 0.04);
+      render();
+    }
+
+    function selectOption(optionIndex) {
+      userAnswers[currentIndex] = optionIndex;
+      const isRight = optionIndex === activeQuestions[currentIndex].answer;
+      playTone(isRight ? 680 : 280, 0.07);
+      render();
+    }
+
+    function nextQ() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        showJump = false;
+        playTone(520, 0.045);
+        render();
+      } else {
+        mode = "results";
+        showJump = false;
+        playTone(760, 0.12);
+        render();
+      }
+    }
+
+    function prevQ() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showJump = false;
+        playTone(460, 0.045);
+        render();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      showJump = false;
+      playTone(540, 0.045);
+      render();
+    }
+
+    function restartQuiz(silent = false) {
+      activeQuestions = [...COURSES[currentSlug].questions];
+      userAnswers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      mode = "quiz";
+      showDirectory = false;
+      showJump = false;
+      if (!silent) {
+        playTone(600, 0.07);
+        showToast("Challenge restarted");
+      }
+      render();
+    }
+
+    function retryMissed() {
+      const missed = activeQuestions.filter((item, idx) => userAnswers[idx] !== item.answer);
+      if (!missed.length) return;
+      activeQuestions = missed;
+      userAnswers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      mode = "quiz";
+      showJump = false;
+      playTone(640, 0.08);
+      showToast(`Practicing ${missed.length} missed question${missed.length > 1 ? "s" : ""}`);
+      render();
+    }
+
+    function openStudyCards() {
+      mode = "review";
+      playTone(560, 0.06);
+      render();
+    }
+
+    function getFlashcardDeck() {
+      const generated = COURSES[currentSlug].questions.map(item => ({
+        topic: item.section,
+        front: item.q,
+        back: `${item.options[item.answer]} — ${item.explanation}`
+      }));
+      return [...CUSTOM_FLASHCARDS, ...generated];
+    }
+
+    function flipFlashcard() {
+      flashcardFlipped = !flashcardFlipped;
+      playTone(580, 0.05);
+      render();
+    }
+
+    function nextFlashcard() {
+      const deck = getFlashcardDeck();
+      flashcardIndex = (flashcardIndex + 1) % deck.length;
+      flashcardFlipped = false;
+      playTone(520, 0.045);
+      render();
+    }
+
+    function prevFlashcard() {
+      const deck = getFlashcardDeck();
+      flashcardIndex = (flashcardIndex - 1 + deck.length) % deck.length;
+      flashcardFlipped = false;
+      playTone(460, 0.045);
+      render();
+    }
+
+    function setSummaryFilter(sec) {
+      selectedSummaryFilter = sec;
+      playTone(520, 0.045);
+      render();
+    }
+
+    // =========================================================================
+    // 5. MAIN UI RENDERER
+    // =========================================================================
+    function render() {
+      const view = document.getElementById("view");
+      const course = COURSES[currentSlug];
+      updateNavTabs();
+
+      // --- VIEW A: COURSE DIRECTORY MODAL ---
+      if (showDirectory) {
+        const itemsHtml = Object.entries(COURSES).map(([slug, c]) => {
+          const isCurrent = slug === currentSlug;
+          return `
+            <button type="button" onclick="selectCourse('${slug}')"
+              class="option-card w-full flex items-center gap-3.5 text-left p-4 rounded-2xl border-[1.5px] ${
+                isCurrent ? "border-teal-600 bg-emerald-50/70" : "border-gray-200 bg-[#fafafa] hover:border-teal-400"
+              }">
+              <span class="w-9 h-9 rounded-full ${isCurrent ? "bg-teal-700" : "bg-[#111315]"} text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                LL
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-extrabold text-[#111315] truncate">${c.code}</div>
+                <div class="text-xs text-gray-500 truncate mt-0.5">${c.title}</div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700 shrink-0">
+                ${c.questions.length} Qs
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-6">
+            <span class="inline-block bg-[#111315] text-white text-[11px] font-bold tracking-[0.09em] px-3.5 py-1.5 rounded-full uppercase">
+              RADIOGRAPHY DEPARTMENT
+            </span>
+            <h2 class="text-xl font-extrabold mt-3 tracking-tight">Lower Limb Directory</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1 mb-5">
+              Select a Lower Limb Anatomy question bank to start your CBT session.
+            </p>
+            <div class="flex flex-col gap-3">
+              ${itemsHtml}
+            </div>
+            <button type="button" onclick="toggleDirectory()"
+              class="mt-6 w-full rounded-full py-3.5 px-5 bg-[#111315] text-white text-xs sm:text-sm font-bold tracking-wider uppercase hover:opacity-90 transition">
+              Back to Study View
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW A2: FLASHCARDS MODE ---
+      if (mode === "flashcards") {
+        const deck = getFlashcardDeck();
+        if (flashcardIndex >= deck.length) flashcardIndex = 0;
+        const card = deck[flashcardIndex];
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-block bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-full uppercase">
+                ${card.topic}
+              </span>
+              <span class="text-xs font-bold text-teal-900">
+                Card ${flashcardIndex + 1} / ${deck.length}
+              </span>
+            </div>
+
+            <div class="flashcard-perspective cursor-pointer select-none" onclick="flipFlashcard()">
+              <div class="flashcard-inner min-h-[235px] ${flashcardFlipped ? "is-flipped" : ""}">
+                <!-- Front Face -->
+                <div class="flashcard-face w-full min-h-[235px] rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-teal-50/70 to-white p-6 flex flex-col justify-between shadow-2xs">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-teal-700 uppercase tracking-wider">
+                    <span>Question / Prompt</span>
+                    <span>Tap to flip ↻</span>
+                  </div>
+                  <p class="text-base sm:text-lg font-extrabold text-[#111315] text-center leading-relaxed my-3">
+                    ${card.front}
+                  </p>
+                  <div class="text-center text-[11px] text-gray-400 font-medium">
+                    Radiography Department • Lower Limb Study Deck
+                  </div>
+                </div>
+
+                <!-- Back Face -->
+                <div class="flashcard-face flashcard-back absolute inset-0 w-full min-h-[235px] rounded-2xl border-2 border-teal-700 bg-teal-800 text-white p-6 flex flex-col justify-between shadow-sm">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-teal-200 uppercase tracking-wider">
+                    <span>Key Answer & Explanation</span>
+                    <span>Tap to flip back ↺</span>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-center leading-relaxed my-3">
+                    ${card.back}
+                  </p>
+                  <div class="text-center text-[11px] text-teal-200/80 font-medium">
+                    © PANSHAK
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 mt-4">
+              <button type="button" onclick="prevFlashcard()"
+                class="rounded-full py-3 px-3 bg-teal-50 border border-teal-200 text-teal-950 text-xs font-bold hover:bg-teal-100 transition">
+                ‹ Prev
+              </button>
+              <button type="button" onclick="flipFlashcard()"
+                class="rounded-full py-3 px-3 bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition">
+                Flip Card
+              </button>
+              <button type="button" onclick="nextFlashcard()"
+                class="rounded-full py-3 px-3 bg-[#111315] text-white text-xs font-bold hover:opacity-90 transition">
+                Next ›
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW A3: COURSE SUMMARY MODE ---
+      if (mode === "summary") {
+        const sections = ["ALL", ...COURSE_SUMMARIES.map(s => s.section)];
+        const filteredSummaries = selectedSummaryFilter === "ALL"
+          ? COURSE_SUMMARIES
+          : COURSE_SUMMARIES.filter(s => s.section === selectedSummaryFilter);
+
+        const filterPillsHtml = sections.map(sec => {
+          const active = sec === selectedSummaryFilter;
+          const shortLabel = sec === "ALL" ? "All Topics" : sec.replace(/^\d+\.\s*/, "");
+          return `
+            <button type="button" onclick="setSummaryFilter('${sec.replace(/'/g, "\\'")}')"
+              class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition ${
+                active
+                  ? "bg-teal-700 text-white shadow-2xs"
+                  : "bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100"
+              }">
+              ${shortLabel}
+            </button>
+          `;
+        }).join("");
+
+        const summaryBlocksHtml = filteredSummaries.map(block => `
+          <div class="p-4 rounded-2xl border border-teal-100 bg-teal-50/40">
+            <h3 class="text-xs font-extrabold tracking-wider uppercase text-teal-800 mb-2.5">
+              ${block.section}
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-[13px] text-gray-800 leading-relaxed">
+              ${block.points.map(pt => `
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-1.5 shrink-0"></span>
+                  <span>${pt}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `).join("");
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-block bg-[#111315] text-white text-[11px] font-bold tracking-wider px-3 py-1 rounded-full uppercase">
+                LOWER LIMB SUMMARY
+              </span>
+              <span class="text-[11px] font-semibold text-teal-700">Quick Revision Notes</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-3">
+              ${filterPillsHtml}
+            </div>
+
+            <div class="flex flex-col gap-3 max-h-[58vh] overflow-y-auto pr-1">
+              ${summaryBlocksHtml}
+            </div>
+
+            <button type="button" onclick="switchSection('quiz')"
+              class="mt-4 w-full rounded-full py-3.5 px-5 bg-teal-700 text-white text-xs font-bold tracking-wider uppercase hover:bg-teal-800 transition">
+              Practice Questions Now ›
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW B: CHALLENGE FINISHED / RESULTS SUMMARY ---
+      if (mode === "results") {
+        let correct = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        let missedCount = 0;
+
+        activeQuestions.forEach((item, idx) => {
+          if (userAnswers[idx] === item.answer) {
+            correct++;
+            streak++;
+            if (streak > bestStreak) bestStreak = streak;
+          } else {
+            streak = 0;
+            missedCount++;
+          }
+        });
+
+        const total = activeQuestions.length;
+        const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+        view.innerHTML = `
+          <div class="h-2 card-top-accent w-full"></div>
+          <div class="p-6 sm:p-7 text-center">
+            <div class="w-16 h-16 rounded-full bg-[#111315] border-[3px] border-teal-600 mx-auto mb-4 flex items-center justify-center shadow-md">
+              <svg class="w-8 h-8 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/>
+              </svg>
+            </div>
+
+            <span class="inline-block bg-[#111315] text-teal-300 text-[11px] font-bold tracking-[0.1em] px-4 py-1.5 rounded-full uppercase">
+              ${course.code} COMPLETED
+            </span>
+
+            <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight mt-3.5 leading-tight text-[#111315]">
+              CHALLENGE<br/>FINISHED!
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-2 max-w-[320px] mx-auto leading-relaxed">
+              Summary of your performance across ${course.title}.
+            </p>
+
+            <div class="grid grid-cols-3 gap-2.5 my-6">
+              <div class="rounded-2xl bg-[#111315] text-white py-4 px-2 flex flex-col justify-center">
+                <span class="text-[10px] font-bold tracking-[0.08em] uppercase text-gray-300">CORRECT</span>
+                <div class="text-lg sm:text-xl font-extrabold mt-1.5 leading-snug">
+                  ${correct} /<br/>${total}
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#f3f4f6] border border-gray-200/80 py-4 px-2 flex flex-col justify-center">
+                <span class="text-[10px] font-bold tracking-[0.08em] uppercase text-gray-500">ACCURACY</span>
+                <div class="text-xl sm:text-2xl font-extrabold text-teal-700 mt-2">
+                  ${accuracy}%
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#f3f4f6] border border-gray-200/80 py-4 px-2 flex flex-col justify-center">
+                <span class="text-[10px] font-bold tracking-[0.08em] uppercase text-gray-500 leading-tight">BEST<br/>STREAK</span>
+                <div class="text-xl sm:text-2xl font-extrabold text-[#111315] mt-1.5">
+                  ${bestStreak} 🔥
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              ${missedCount > 0 ? `
+                <button type="button" onclick="retryMissed()"
+                  class="w-full rounded-full py-3.5 px-5 bg-[#0f766e] hover:bg-[#0d655e] text-white text-xs sm:text-[13px] font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                  </svg>
+                  <span>RETRY MISSED QUESTIONS (${missedCount})</span>
+                </button>
+              ` : ""}
+
+              <button type="button" onclick="restartQuiz()"
+                class="w-full rounded-full py-3.5 px-5 bg-[#111315] hover:opacity-90 text-white text-xs sm:text-[13px] font-bold tracking-wider uppercase shadow-sm transition">
+                RESTART FULL CHALLENGE
+              </button>
+
+              <button type="button" onclick="openStudyCards()"
+                class="w-full rounded-full py-3.5 px-5 bg-white hover:bg-gray-50 text-[#111315] border border-gray-300 text-xs sm:text-[13px] font-bold tracking-wider uppercase transition">
+                REVIEW ALL STUDY CARDS
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW C: REVIEW ALL STUDY CARDS ---
+      if (mode === "review") {
+        const cardsHtml = activeQuestions.map((item, idx) => {
+          const picked = userAnswers[idx];
+          const isCorrect = picked === item.answer;
+          const letters = ["A", "B", "C", "D"];
+          return `
+            <div class="p-4 rounded-2xl border ${isCorrect ? "border-teal-200 bg-emerald-50/50" : "border-rose-200 bg-rose-50/40"}">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">${item.section}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? "bg-teal-700 text-white" : "bg-rose-600 text-white"}">
+                  ${isCorrect ? "Correct" : picked === null ? "Unanswered" : "Missed"}
+                </span>
+              </div>
+              <p class="text-sm font-bold text-[#111315] leading-snug mb-2">${item.q}</p>
+              <div class="text-xs space-y-1">
+                <div class="font-semibold text-teal-800">
+                  ✓ Correct Answer: ${letters[item.answer]}. ${item.options[item.answer]}
+                </div>
+                ${!isCorrect && picked !== null ? `
+                  <div class="font-medium text-rose-700">
+                    ✕ Your Answer: ${letters[picked]}. ${item.options[picked]}
+                  </div>
+                ` : ""}
+                <div class="text-gray-600 pt-1 leading-relaxed">
+                  <span class="font-semibold text-gray-800">Explanation:</span> ${item.explanation}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        view.innerHTML = `
+          <div class="h-1.5 card-top-accent w-full"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-block bg-[#111315] text-white text-[11px] font-bold tracking-wider px-3 py-1 rounded-full uppercase">
+                STUDY CARD REVIEW
+              </span>
+              <button type="button" onclick="mode='results'; render();" class="text-xs font-bold text-teal-700 hover:underline">
+                ← Back to Score
+              </button>
+            </div>
+            <div class="flex flex-col gap-3 max-h-[60vh] overflow-y-auto pr-1">
+              ${cardsHtml}
+            </div>
+            <button type="button" onclick="restartQuiz()"
+              class="mt-4 w-full rounded-full py-3.5 px-5 bg-[#111315] text-white text-xs font-bold tracking-wider uppercase hover:opacity-90 transition">
+              Restart Challenge
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // --- VIEW D: ACTIVE CBT QUESTION SCREEN ---
+      const item = activeQuestions[currentIndex];
+      const selectedIdx = userAnswers[currentIndex];
+      const hasAnswered = selectedIdx !== null;
+      const isCorrectChoice = hasAnswered && selectedIdx === item.answer;
+      const answeredCount = userAnswers.filter(v => v !== null).length;
+      const letters = ["A", "B", "C", "D"];
+
+      const optionsHtml = item.options.map((opt, i) => {
+        const isSelected = selectedIdx === i;
+        const isRightOption = item.answer === i;
+
+        let cardClass = "border-gray-200 bg-[#fafafa] hover:border-teal-400";
+        let badgeClass = "bg-[#111315] text-white";
+        let statusTag = "";
+
+        if (hasAnswered) {
+          if (isRightOption) {
+            cardClass = "border-teal-600 bg-emerald-50/90 ring-1 ring-teal-600/20";
+            badgeClass = "bg-teal-700 text-white";
+            statusTag = `<span class="ml-auto text-[11px] font-extrabold text-teal-700 shrink-0">✓ Correct</span>`;
+          } else if (isSelected && !isRightOption) {
+            cardClass = "border-rose-500 bg-rose-50/90 ring-1 ring-rose-500/20";
+            badgeClass = "bg-rose-600 text-white";
+            statusTag = `<span class="ml-auto text-[11px] font-extrabold text-rose-600 shrink-0">✕ Wrong</span>`;
+          } else {
+            cardClass = "border-gray-200 bg-[#fafafa] opacity-75";
+          }
+        }
+
+        return `
+          <button type="button" onclick="selectOption(${i})"
+            class="option-card w-full flex items-center gap-3.5 text-left p-3.5 sm:p-4 rounded-2xl border-[1.5px] ${cardClass}">
+            <span class="w-8 h-8 rounded-full ${badgeClass} text-xs font-extrabold flex items-center justify-center shrink-0">
+              ${letters[i]}
+            </span>
+            <span class="text-sm sm:text-[15px] font-medium text-[#111315] leading-snug flex-1">
+              ${opt}
+            </span>
+            ${statusTag}
+          </button>
+        `;
+      }).join("");
+
+      const feedbackHtml = hasAnswered ? `
+        <div class="mt-4 p-4 rounded-2xl border ${
+          isCorrectChoice ? "border-teal-200 bg-emerald-50/80 text-teal-950" : "border-rose-200 bg-rose-50/80 text-rose-950"
+        }">
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider mb-1 ${
+            isCorrectChoice ? "text-teal-800" : "text-rose-700"
+          }">
+            <span>${isCorrectChoice ? "✓ Correct Answer!" : `✕ Incorrect — Correct Option: ${letters[item.answer]}`}</span>
+          </div>
+          ${!isCorrectChoice ? `
+            <p class="text-xs font-bold text-[#111315] mb-1">
+              ${letters[item.answer]}. ${item.options[item.answer]}
+            </p>
+          ` : ""}
+          <p class="text-xs leading-relaxed text-gray-700">
+            <span class="font-bold text-gray-900">Explanation:</span> ${item.explanation}
+          </p>
+        </div>
+      ` : "";
+
+      const jumpDrawerHtml = showJump ? `
+        <div class="mt-3 p-3.5 rounded-2xl bg-teal-50/60 border border-teal-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-900">Question Navigator</span>
+            <span class="text-[11px] font-semibold text-teal-700">${answeredCount} of ${activeQuestions.length} answered</span>
+          </div>
+          <div class="grid grid-cols-5 sm:grid-cols-7 gap-1.5 max-h-44 overflow-y-auto pr-0.5">
+            ${activeQuestions.map((qItem, idx) => {
+              const ans = userAnswers[idx];
+              const isCurrent = idx === currentIndex;
+              let btnStyle = "bg-white text-gray-800 border-gray-200 hover:bg-gray-100";
+              if (ans !== null) {
+                btnStyle = ans === qItem.answer
+                  ? "bg-teal-700 text-white border-teal-700"
+                  : "bg-rose-600 text-white border-rose-600";
+              }
+              return `
+                <button type="button" onclick="jumpTo(${idx})"
+                  class="py-2 rounded-xl text-xs font-bold border transition ${btnStyle} ${
+                    isCurrent ? "ring-2 ring-[#111315] ring-offset-1" : ""
+                  }">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      view.innerHTML = `
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-block bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-full uppercase">
+              ${item.section}
+            </span>
+            <span class="text-xs font-bold text-gray-400">
+              ${currentIndex + 1} / ${activeQuestions.length}
+            </span>
+          </div>
+
+          <h2 class="text-base sm:text-[17px] font-bold text-[#111315] leading-relaxed mb-5">
+            ${item.q}
+          </h2>
+
+          <div class="flex flex-col gap-3">
+            ${optionsHtml}
+          </div>
+
+          ${feedbackHtml}
+
+          <div class="border-t border-gray-100 my-5"></div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="prevQ()" ${currentIndex === 0 ? "disabled" : ""}
+              class="rounded-full py-3.5 px-4 bg-[#f3f4f6] border border-gray-200 text-[#111315] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-40 hover:bg-gray-200/70 transition">
+              <span>‹</span>
+              <span>Previous</span>
+            </button>
+
+            <button type="button" onclick="nextQ()"
+              class="rounded-full py-3.5 px-4 bg-[#111315] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 hover:opacity-90 transition">
+              <span>${currentIndex === activeQuestions.length - 1 ? "Finish" : "Next"}</span>
+              <span class="text-teal-400">›</span>
+            </button>
+          </div>
+
+          <button type="button" onclick="toggleJump()"
+            class="mt-3 w-full rounded-full py-3 px-4 bg-white border border-gray-200 hover:border-teal-400 text-[#111315] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2.5 transition">
+            <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            <span>Jump to any question</span>
+            <span class="bg-[#111315] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+              <span>${answeredCount}</span>              <span class="text-teal-400">★</span>
+            </span>
+          </button>
+
+          ${jumpDrawerHtml}
+        </div>
+      `;
+    }
+
+    // Initialize routing and render first view on load
+    window.addEventListener("hashchange", loadCourseFromHash);
+    loadCourseFromHash();
+  </script>
+</body>
+</html>
