@@ -443,6 +443,8 @@
     }
 
     function selectOption(optionIdx) {
+      // Lock the question after its first answer, even when navigating back.
+      if (userAnswers[currentIndex] !== undefined) return;
       userAnswers[currentIndex] = optionIdx;
       const isRight = optionIdx === activeQuestions[currentIndex].answer;
       playTone(isRight ? 680 : 280, 0.08, isRight ? "sine" : "triangle");
@@ -932,7 +934,7 @@
         }
 
         return `
-          <button type="button" onclick="selectOption(${i})"
+          <button type="button" onclick="selectOption(${i})" ${hasAnswered ? "disabled" : ""}
             class="option-card w-full flex items-center gap-3.5 text-left p-3.5 sm:p-4 rounded-2xl border-[1.5px] ${cardClass}">
             <span class="w-8 h-8 rounded-full ${badgeClass} text-xs font-extrabold flex items-center justify-center shrink-0">
               ${letters[i]}
