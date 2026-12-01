@@ -438,7 +438,7 @@
 
     function selectOption(optionIndex) {
       // Lock the question after its first answer, even when navigating back.
-      if (userAnswers[currentIndex] !== undefined) return;
+      if (userAnswers[currentIndex] !== null && userAnswers[currentIndex] !== undefined) return;
       if (!window.__cbtAnalyticsAttemptStarted) {
         window.__cbtAnalyticsAttemptStarted = true;
         window.__cbtTrack('quiz_started', { module: document.title });
@@ -947,16 +947,19 @@
         <div class="mt-4 p-4 rounded-2xl border ${
           isCorrectChoice ? "border-teal-200 bg-emerald-50/80 text-teal-950" : "border-rose-200 bg-rose-50/80 text-rose-950"
         }">
-          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider mb-1 ${
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider mb-2 ${
             isCorrectChoice ? "text-teal-800" : "text-rose-700"
           }">
-            <span>${isCorrectChoice ? "✓ Correct Answer!" : `✕ Incorrect — Correct Option: ${letters[item.answer]}`}</span>
+            <span>${isCorrectChoice ? "✓ Correct!" : "✕ Incorrect"}</span>
           </div>
           ${!isCorrectChoice ? `
-            <p class="text-xs font-bold text-[#111315] mb-1">
-              ${letters[item.answer]}. ${item.options[item.answer]}
+            <p class="text-xs font-semibold text-rose-700 mb-2">
+              Your answer: ${letters[selectedIdx]}. ${item.options[selectedIdx]}
             </p>
           ` : ""}
+          <p class="text-xs font-extrabold text-teal-800 mb-2">
+            Correct answer: ${letters[item.answer]}. ${item.options[item.answer]}
+          </p>
           <p class="text-xs leading-relaxed text-gray-700">
             <span class="font-bold text-gray-900">Explanation:</span> ${item.explanation}
           </p>
