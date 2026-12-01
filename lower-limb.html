@@ -868,6 +868,21 @@
       const answeredCount = userAnswers.filter(v => v !== null).length;
       const letters = ["A", "B", "C", "D"];
 
+      const correctCount = userAnswers.reduce((count, answer, idx) =>
+        count + (answer !== null && answer === activeQuestions[idx].answer ? 1 : 0), 0);
+      const progressPercent = activeQuestions.length
+        ? Math.round((answeredCount / activeQuestions.length) * 100) : 0;
+      const accuracyPercent = answeredCount
+        ? Math.round((correctCount / answeredCount) * 100) : 0;
+      let currentStreak = 0;
+      userAnswers.forEach((answer, idx) => {
+        if (answer === null) return;
+        if (answer === activeQuestions[idx].answer) currentStreak++;
+        else currentStreak = 0;
+      });
+
+
+
       const optionsHtml = item.options.map((opt, i) => {
         const isSelected = selectedIdx === i;
         const isRightOption = item.answer === i;
@@ -955,6 +970,33 @@
 
       view.innerHTML = `
         <div class="p-5 sm:p-6">
+          <section class="mb-5 rounded-2xl border border-teal-100 bg-teal-50/60 p-3.5 sm:p-4" aria-label="Live quiz performance">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <span class="text-[10px] font-extrabold tracking-wider uppercase text-teal-900">Your Progress</span>
+              <span class="text-sm font-extrabold text-teal-800 tabular-nums">${progressPercent}%</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-white border border-teal-100 overflow-hidden mb-3.5" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progressPercent}" aria-label="Questions answered">
+              <div class="h-full rounded-full bg-teal-600 transition-all duration-300" style="width: ${progressPercent}%"></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="rounded-xl bg-white border border-teal-100 p-2.5">
+                <div class="text-[9px] font-bold tracking-wider text-gray-500 uppercase">Score</div>
+                <div class="mt-1 text-lg font-extrabold text-[#111315] tabular-nums">${correctCount}/${activeQuestions.length}</div>
+              </div>
+              <div class="rounded-xl bg-white border border-teal-100 p-2.5">
+                <div class="text-[9px] font-bold tracking-wider text-gray-500 uppercase">Streak 🔥</div>
+                <div class="mt-1 text-lg font-extrabold text-[#111315] tabular-nums">${currentStreak}</div>
+              </div>
+              <div class="rounded-xl bg-white border border-teal-100 p-2.5">
+                <div class="text-[9px] font-bold tracking-wider text-gray-500 uppercase">Accuracy</div>
+                <div class="mt-1 text-lg font-extrabold text-teal-700 tabular-nums">${accuracyPercent}%</div>
+              </div>
+              <div class="rounded-xl bg-white border border-teal-100 p-2.5">
+                <div class="text-[9px] font-bold tracking-wider text-gray-500 uppercase">Answered</div>
+                <div class="mt-1 text-lg font-extrabold text-[#111315] tabular-nums">${answeredCount}/${activeQuestions.length}</div>
+              </div>
+            </div>
+          </section>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="inline-block bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-full uppercase">
               ${item.section}
